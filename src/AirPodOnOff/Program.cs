@@ -9,6 +9,10 @@ internal static class Program
         {
             case ["--diag"]:
                 return Diagnostics.PrintDevices();
+            case ["--connect"]:
+                return Diagnostics.SetConnection(true);
+            case ["--disconnect"]:
+                return Diagnostics.SetConnection(false);
             case ["--icons", var directory]:
                 Diagnostics.RenderIcons(directory);
                 return 0;
@@ -35,6 +39,40 @@ internal static class Diagnostics
         foreach (var d in BluetoothAudio.GetDevices())
             Console.WriteLine($"Device '{d.Name}' connected={d.Connected} profiles={d.FilterIds.Count}");
         return 0;
+    }
+
+    /// <summary>Connects/disconnects the selected device and waits up to 15 s. Exit code 0 = success.</summary>
+    public static int SetConnection(bool connect)
+    {
+        var device = TrayContext.SelectDevice(BluetoothAudio.GetDevices());
+        if (device is null)
+        {
+            Console.WriteLine("No paired Bluetooth audio device found.");
+            return 2;
+        }
+        if (device.Connected == connect)
+        {
+            Console.WriteLine($"'{device.Name}' already {(connect ? "connected" : "disconnected")}.");
+            return 0;
+        }
+
+        var accepted = BluetoothAudio.Send(device, connect);
+        Console.WriteLine($"'{device.Name}': {(connect ? "reconnect" : "disconnect")} accepted by {accepted}/{device.FilterIds.Count} profiles.");
+        if (accepted == 0) return 1;
+
+        var deadline = DateTime.Now.AddSeconds(15);
+        while (DateTime.Now < deadline)
+        {
+            Thread.Sleep(500);
+            var now = BluetoothAudio.GetDevices().FirstOrDefault(d => d.Key == device.Key);
+            if (now?.Connected == connect)
+            {
+                Console.WriteLine($"Done: {(connect ? "connected" : "disconnected")}.");
+                return 0;
+            }
+        }
+        Console.WriteLine("Timed out waiting for the state change.");
+        return 1;
     }
 
     public static void RenderIcons(string directory)

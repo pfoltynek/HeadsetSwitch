@@ -97,7 +97,7 @@ internal sealed class TrayContext : ApplicationContext
         }
     }
 
-    private static BtAudioDevice? SelectDevice(List<BtAudioDevice> devices)
+    internal static BtAudioDevice? SelectDevice(List<BtAudioDevice> devices)
     {
         var selected = AppSettings.SelectedDevice;
         return devices.FirstOrDefault(d => string.Equals(d.Key, selected, StringComparison.OrdinalIgnoreCase))
