@@ -27,13 +27,18 @@ AirPody musí být s počítačem **jednou spárované** v Nastavení → Blueto
 
 Potřeba je .NET 10 SDK.
 
+Instalace / aktualizace (běžící instanci je třeba nejdřív ukončit):
+
 ```powershell
-dotnet publish src/AirPodOnOff -c Release -o publish
-publish\AirPodOnOff.exe
+Get-Process AirPodOnOff -ErrorAction SilentlyContinue | Stop-Process
+dotnet publish src/AirPodOnOff -c Release -o "$env:LOCALAPPDATA\Programs\AirPodOnOff"
+& "$env:LOCALAPPDATA\Programs\AirPodOnOff\AirPodOnOff.exe"
 ```
+
+Z příkazové řádky (např. pro zástupce nebo klávesovou zkratku): `AirPodOnOff.exe --connect` / `--disconnect`.
 
 Diagnostika (vypíše audio endpointy a nalezená BT zařízení):
 
 ```powershell
-publish\AirPodOnOff.exe --diag | Out-String
+& "$env:LOCALAPPDATA\Programs\AirPodOnOff\AirPodOnOff.exe" --diag | Out-String
 ```
