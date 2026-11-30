@@ -23,16 +23,38 @@ Malá aplikace v oznamovací oblasti Windows (u hodin), která jedním klikem p�
 
 AirPody musí být s počítačem **jednou spárované** v Nastavení → Bluetooth a zařízení. Aplikace je jen připojuje, nepáruje.
 
-## Sestavení
+## Instalace
 
-Potřeba je .NET 10 SDK.
-
-Instalace / aktualizace (běžící instanci je třeba nejdřív ukončit):
+Potřeba je .NET 10 SDK (nebo novější). Admin práva potřeba nejsou, vše se instaluje jen pro aktuálního uživatele.
 
 ```powershell
-Get-Process AirPodOnOff -ErrorAction SilentlyContinue | Stop-Process
+powershell -ExecutionPolicy Bypass -File scripts\install.ps1
+```
+
+Skript:
+
+1. zkontroluje .NET SDK,
+2. ukončí běžící instanci,
+3. sestaví aplikaci do `%LOCALAPPDATA%\Programs\AirPodOnOff`,
+4. zapne spouštění po přihlášení,
+5. aplikaci spustí. Ta si sama jednou připne ikonu vedle hodin, aby nebyla schovaná pod šipkou **^**.
+
+Stejným příkazem se aplikace i **aktualizuje** na aktuální zdrojáky.
+
+Volby: `-NoAutoStart` (bez autostartu), `-NoStart` (jen nainstalovat), `-InstallDir <cesta>`.
+
+### Odinstalace
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\uninstall.ps1
+```
+
+Smaže aplikaci, autostart, nastavení i log. S `-KeepSettings` ponechá nastavení a log.
+
+### Ruční sestavení
+
+```powershell
 dotnet publish src/AirPodOnOff -c Release -o "$env:LOCALAPPDATA\Programs\AirPodOnOff"
-& "$env:LOCALAPPDATA\Programs\AirPodOnOff\AirPodOnOff.exe"
 ```
 
 Z příkazové řádky (např. pro zástupce nebo klávesovou zkratku): `AirPodOnOff.exe --connect` / `--disconnect`.

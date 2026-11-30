@@ -39,6 +39,34 @@ internal static class AppSettings
         }
     }
 
+    /// <summary>
+    /// Shows the tray icon next to the clock instead of the ^ overflow, once per install,
+    /// so a later manual unpin by the user is respected. Explorer creates the
+    /// NotifyIconSettings entry some time after the icon first appears, so callers retry.
+    /// </summary>
+    /// <returns>true when done (now or earlier).</returns>
+    public static bool TryPinTrayIconOnce()
+    {
+        using var settings = Registry.CurrentUser.CreateSubKey(SettingsKey);
+        if (settings.GetValue("TrayPinned") is int pinned && pinned != 0) return true;
+
+        using var root = Registry.CurrentUser.OpenSubKey(@"Control Panel\NotifyIconSettings");
+        if (root is null) return false;
+
+        foreach (var name in root.GetSubKeyNames())
+        {
+            using var entry = root.OpenSubKey(name, writable: true);
+            if (entry?.GetValue("ExecutablePath") is not string path ||
+                !string.Equals(path, Environment.ProcessPath, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            entry.SetValue("IsPromoted", 1, RegistryValueKind.DWord);
+            settings.SetValue("TrayPinned", 1, RegistryValueKind.DWord);
+            return true;
+        }
+        return false;
+    }
+
     /// <summary>Keeps the Run entry pointing at the current exe if the app was moved.</summary>
     public static void RefreshAutoStartPath()
     {

@@ -26,6 +26,7 @@ internal sealed class TrayContext : ApplicationContext
     private DateTime _pendingSince;
     private bool _refreshRunning;
     private bool _refreshQueued;
+    private bool _trayPinned;
 
     public TrayContext()
     {
@@ -46,7 +47,7 @@ internal sealed class TrayContext : ApplicationContext
         };
         _menu.Opening += (_, _) => BuildMenu();
 
-        _poll.Tick += (_, _) => _ = RefreshAsync();
+        _poll.Tick += (_, _) => { PinTrayIcon(); _ = RefreshAsync(); };
         _debounce.Tick += (_, _) => { _debounce.Stop(); _ = RefreshAsync(); };
         _poll.Start();
 
@@ -63,8 +64,16 @@ internal sealed class TrayContext : ApplicationContext
         _batteryWatcher.Updated += battery => _ui.Post(_ => { _battery = battery; UpdateTray(); }, null);
         SystemEvents.UserPreferenceChanged += OnUserPreferenceChanged;
         AppSettings.RefreshAutoStartPath();
+        PinTrayIcon();
 
         _ = RefreshAsync();
+    }
+
+    private void PinTrayIcon()
+    {
+        if (_trayPinned) return;
+        try { _trayPinned = AppSettings.TryPinTrayIconOnce(); }
+        catch (Exception ex) { _trayPinned = true; Log.Write($"Pin tray icon: {ex.Message}"); }
     }
 
     private async Task RefreshAsync()
