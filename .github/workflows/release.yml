@@ -24,7 +24,10 @@ jobs:
         with:
           dotnet-version: 11.0.x
       - run: dotnet tool restore
-      - run: dotnet test tests/HeadsetSwitch.Tests -c Release
+      # Restore through the solution like ci.yml: restoring the test project alone fails on the runner
+      # (MSB4181 "RestoreTask returned false but did not log an error").
+      - run: dotnet restore HeadsetSwitch.slnx
+      - run: dotnet test tests/HeadsetSwitch.Tests -c Release --no-restore
 
       # Both RIDs run sequentially in one job and upload into the same release (--merge),
       # so there is no race between two jobs creating the release.
