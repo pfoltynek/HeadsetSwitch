@@ -1,15 +1,15 @@
 using Windows.Devices.Bluetooth.Advertisement;
 using Windows.Storage.Streams;
 
-namespace AirPodOnOff;
+namespace HeadsetSwitch;
 
 /// <summary>Battery levels decoded from the Apple "proximity pairing" BLE advertisement (10 % steps).</summary>
-internal sealed record AirPodsBattery(
+internal sealed record AppleBattery(
     int? Left, int? Right, int? Case,
     bool LeftCharging, bool RightCharging, bool CaseCharging,
     short Rssi, DateTime Timestamp)
 {
-    public static AirPodsBattery? Parse(byte[] d, short rssi, DateTime timestamp)
+    public static AppleBattery? Parse(byte[] d, short rssi, DateTime timestamp)
     {
         // Apple manufacturer data (company id 0x004C stripped): type 0x07, length 0x19.
         if (d.Length != 27 || d[0] != 0x07 || d[1] != 0x19) return null;
@@ -18,7 +18,7 @@ internal sealed record AirPodsBattery(
         int hi = d[6] >> 4, lo = d[6] & 0x0F;
         var charge = d[7] >> 4;
 
-        return new AirPodsBattery(
+        return new AppleBattery(
             Percent(flipped ? hi : lo),
             Percent(flipped ? lo : hi),
             Percent(d[7] & 0x0F),
@@ -45,8 +45,8 @@ internal sealed record AirPodsBattery(
     }
 }
 
-/// <summary>Passively listens for AirPods advertisements and reports the nearest one.</summary>
-internal sealed class AirPodsBatteryWatcher : IDisposable
+/// <summary>Passively listens for Apple headphone (AirPods, Beats) advertisements and reports the nearest one.</summary>
+internal sealed class AppleBatteryWatcher : IDisposable
 {
     private const ushort AppleCompanyId = 0x004C;
     private const short MinRssi = -75;
@@ -54,11 +54,11 @@ internal sealed class AirPodsBatteryWatcher : IDisposable
 
     private readonly BluetoothLEAdvertisementWatcher _watcher = new() { ScanningMode = BluetoothLEScanningMode.Passive };
     private readonly Lock _lock = new();
-    private AirPodsBattery? _last;
+    private AppleBattery? _last;
 
-    public event Action<AirPodsBattery>? Updated;
+    public event Action<AppleBattery>? Updated;
 
-    public AirPodsBatteryWatcher()
+    public AppleBatteryWatcher()
     {
         _watcher.AdvertisementFilter.Advertisement.ManufacturerData.Add(new BluetoothLEManufacturerData { CompanyId = AppleCompanyId });
         _watcher.Received += OnReceived;
@@ -94,7 +94,7 @@ internal sealed class AirPodsBatteryWatcher : IDisposable
             var data = new byte[section.Data.Length];
             using (var reader = DataReader.FromBuffer(section.Data)) reader.ReadBytes(data);
 
-            var battery = AirPodsBattery.Parse(data, args.RawSignalStrengthInDBm, DateTime.Now);
+            var battery = AppleBattery.Parse(data, args.RawSignalStrengthInDBm, DateTime.Now);
             if (battery is null) continue;
 
             lock (_lock)

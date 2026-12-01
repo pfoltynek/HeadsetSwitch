@@ -1,4 +1,4 @@
-namespace AirPodOnOff;
+namespace HeadsetSwitch;
 
 internal static class Program
 {
@@ -18,7 +18,7 @@ internal static class Program
                 return 0;
         }
 
-        using var mutex = new Mutex(true, @"Local\AirPodOnOff.SingleInstance", out var isFirstInstance);
+        using var mutex = new Mutex(true, @"Local\HeadsetSwitch.SingleInstance", out var isFirstInstance);
         if (!isFirstInstance) return 0;
 
         ApplicationConfiguration.Initialize();
@@ -33,11 +33,15 @@ internal static class Diagnostics
     public static int PrintDevices()
     {
         foreach (var e in BluetoothAudio.GetEndpoints())
-            Console.WriteLine($"[{(e.IsBluetooth ? "BT" : "  ")}] state={e.State} name='{e.EndpointName}' interface='{e.InterfaceName}'\n      filter={e.FilterId}");
+        {
+            Console.WriteLine($"[{(e.IsBluetooth ? "BT" : "  ")}{(e.IsHeadphones ? "/HP" : "   ")}] state={e.State} formFactor={e.FormFactor} name='{e.EndpointName}' interface='{e.InterfaceName}'\n      filter={e.FilterId}");
+            if (e.IsBluetooth && BluetoothNode.FromFilterId(e.FilterId!) is var node)
+                Console.WriteLine($"      address={node.Address} apple={node.IsApple} battery(last reported)={node.Battery?.ToString() ?? "-"}");
+        }
 
         Console.WriteLine();
         foreach (var d in BluetoothAudio.GetDevices())
-            Console.WriteLine($"Device '{d.Name}' connected={d.Connected} profiles={d.FilterIds.Count}");
+            Console.WriteLine($"Device '{d.Name}' key={d.Key} connected={d.Connected} profiles={d.FilterIds.Count} apple={d.IsApple} battery={d.Battery?.ToString() ?? "-"}");
         return 0;
     }
 

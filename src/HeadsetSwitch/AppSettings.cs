@@ -1,13 +1,13 @@
 using Microsoft.Win32;
 
-namespace AirPodOnOff;
+namespace HeadsetSwitch;
 
 /// <summary>Per-user settings in HKCU (no admin rights needed).</summary>
 internal static class AppSettings
 {
-    private const string SettingsKey = @"Software\AirPodOnOff";
+    private const string SettingsKey = @"Software\HeadsetSwitch";
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string RunValue = "AirPodOnOff";
+    private const string RunValue = "HeadsetSwitch";
 
     public static string? SelectedDevice
     {

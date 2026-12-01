@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
-using AirPodOnOff.Interop;
+using HeadsetSwitch.Interop;
 
-namespace AirPodOnOff;
+namespace HeadsetSwitch;
 
 /// <summary>Raises <see cref="Changed"/> (on a COM thread) whenever an audio endpoint changes state.</summary>
 [ComVisible(true)]

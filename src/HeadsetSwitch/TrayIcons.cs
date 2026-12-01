@@ -1,10 +1,10 @@
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Drawing.Text;
-using AirPodOnOff.Interop;
+using HeadsetSwitch.Interop;
 using Microsoft.Win32;
 
-namespace AirPodOnOff;
+namespace HeadsetSwitch;
 
 internal enum TrayState { NoDevice, Disconnected, Busy, Connected }
 

@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using Microsoft.Win32;
 
-namespace AirPodOnOff;
+namespace HeadsetSwitch;
 
 internal sealed class TrayContext : ApplicationContext
 {
@@ -16,12 +16,12 @@ internal sealed class TrayContext : ApplicationContext
     private readonly System.Windows.Forms.Timer _poll = new() { Interval = IdlePollMs };
     private readonly System.Windows.Forms.Timer _debounce = new() { Interval = 400 };
     private readonly AudioDeviceWatcher? _audioWatcher;
-    private readonly AirPodsBatteryWatcher _batteryWatcher = new();
+    private readonly AppleBatteryWatcher _batteryWatcher = new();
     private Dictionary<TrayState, Icon> _icons;
 
     private List<BtAudioDevice> _devices = [];
     private BtAudioDevice? _current;
-    private AirPodsBattery? _battery;
+    private AppleBattery? _battery;
     private bool? _pendingTarget;
     private DateTime _pendingSince;
     private bool _refreshRunning;
@@ -37,7 +37,7 @@ internal sealed class TrayContext : ApplicationContext
         _tray = new NotifyIcon
         {
             Icon = _icons[TrayState.Disconnected],
-            Text = "AirPodOnOff",
+            Text = "HeadsetSwitch",
             ContextMenuStrip = _menu,
             Visible = true,
         };
@@ -108,9 +108,11 @@ internal sealed class TrayContext : ApplicationContext
 
     internal static BtAudioDevice? SelectDevice(List<BtAudioDevice> devices)
     {
+        // The saved value is the Bluetooth address; older versions saved the device name.
         var selected = AppSettings.SelectedDevice;
         return devices.FirstOrDefault(d => string.Equals(d.Key, selected, StringComparison.OrdinalIgnoreCase))
-            ?? devices.FirstOrDefault(d => d.Name.Contains("AirPods", StringComparison.OrdinalIgnoreCase))
+            ?? devices.FirstOrDefault(d => string.Equals(d.Name, selected, StringComparison.OrdinalIgnoreCase))
+            ?? devices.FirstOrDefault(d => d.Connected)
             ?? devices.FirstOrDefault();
     }
 
@@ -122,7 +124,7 @@ internal sealed class TrayContext : ApplicationContext
         var device = _current;
         if (device is null)
         {
-            Notify("Žádná Bluetooth sluchátka", "Nejdřív spáruj AirPody v Nastavení → Bluetooth a zařízení.", ToolTipIcon.Warning);
+            Notify("Žádná Bluetooth sluchátka", "Nejdřív spáruj sluchátka v Nastavení → Bluetooth a zařízení.", ToolTipIcon.Warning);
             return;
         }
 
@@ -155,7 +157,11 @@ internal sealed class TrayContext : ApplicationContext
         {
             EndPending();
             if (target)
-                Notify(_current?.Name ?? "AirPods", "Nepodařilo se připojit. Jsou AirPody vyndané z pouzdra a nejsou připojené k jinému zařízení?", ToolTipIcon.Warning);
+                Notify(_current?.Name ?? "Sluchátka",
+                    _current?.IsApple == true
+                        ? "Nepodařilo se připojit. Jsou sluchátka vyndaná z pouzdra a nejsou připojená k jinému zařízení?"
+                        : "Nepodařilo se připojit. Jsou sluchátka zapnutá, v dosahu a nejsou připojená k jinému zařízení?",
+                    ToolTipIcon.Warning);
         }
     }
 
@@ -167,7 +173,8 @@ internal sealed class TrayContext : ApplicationContext
 
     private void UpdateBatteryWatcher()
     {
-        if (_current?.Connected == true && _current.Name.Contains("AirPods", StringComparison.OrdinalIgnoreCase))
+        // Apple headphones advertise per-bud and case levels over BLE; others only report one level to Windows.
+        if (_current is { Connected: true, IsApple: true })
         {
             _batteryWatcher.Start();
         }
@@ -178,10 +185,12 @@ internal sealed class TrayContext : ApplicationContext
         }
     }
 
-    private string? BatteryText() =>
-        _battery is not null && DateTime.Now - _battery.Timestamp < BatteryMaxAge && _current?.Connected == true
-            ? _battery.ToString()
-            : null;
+    private string? BatteryText()
+    {
+        if (_current?.Connected != true) return null;
+        if (_battery is not null && DateTime.Now - _battery.Timestamp < BatteryMaxAge) return _battery.ToString();
+        return _current.Battery is { } level ? $"Baterie {level} %" : null;
+    }
 
     private TrayState CurrentState() =>
         _current is null ? TrayState.NoDevice
@@ -201,7 +210,7 @@ internal sealed class TrayContext : ApplicationContext
     {
         _tray.Icon = _icons[CurrentState()];
 
-        var text = $"{_current?.Name ?? "AirPodOnOff"} – {StatusText()}";
+        var text = $"{_current?.Name ?? "HeadsetSwitch"} – {StatusText()}";
         if (BatteryText() is { } battery) text += $"\n{battery}";
         _tray.Text = text.Length <= 127 ? text : text[..127];
     }
@@ -211,7 +220,7 @@ internal sealed class TrayContext : ApplicationContext
         foreach (ToolStripItem item in _menu.Items.Cast<ToolStripItem>().ToList()) item.Dispose();
         _menu.Items.Clear();
 
-        _menu.Items.Add(new ToolStripMenuItem($"{_current?.Name ?? "AirPodOnOff"} – {StatusText()}") { Enabled = false });
+        _menu.Items.Add(new ToolStripMenuItem($"{_current?.Name ?? "HeadsetSwitch"} – {StatusText()}") { Enabled = false });
         if (BatteryText() is { } battery)
             _menu.Items.Add(new ToolStripMenuItem(battery) { Enabled = false });
         _menu.Items.Add(new ToolStripSeparator());

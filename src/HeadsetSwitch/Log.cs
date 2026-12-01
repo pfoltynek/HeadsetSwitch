@@ -1,12 +1,12 @@
-namespace AirPodOnOff;
+namespace HeadsetSwitch;
 
-/// <summary>Tiny append-only log in %LOCALAPPDATA%\AirPodOnOff\log.txt, capped at ~256 kB.</summary>
+/// <summary>Tiny append-only log in %LOCALAPPDATA%\HeadsetSwitch\log.txt, capped at ~256 kB.</summary>
 internal static class Log
 {
     private static readonly Lock Sync = new();
 
     public static string FilePath { get; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AirPodOnOff", "log.txt");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HeadsetSwitch", "log.txt");
 
     public static void Write(string message)
     {

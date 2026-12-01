@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace AirPodOnOff.Interop;
+namespace HeadsetSwitch.Interop;
 
 // Minimal COM definitions from mmdeviceapi.h, devicetopology.h and ks.h.
 // Only methods that are actually called need correct signatures, but every
