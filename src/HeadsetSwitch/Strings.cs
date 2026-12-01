@@ -33,6 +33,14 @@ internal static class Strings
     public static string MenuBluetoothSettings => Get("MenuBluetoothSettings");
     public static string MenuAutoStart => Get("MenuAutoStart");
     public static string MenuExit => Get("MenuExit");
+    public static string MenuAbout => Get("MenuAbout");
+    public static string AboutTitle => Get("AboutTitle");
+    public static string AboutHomepage => Get("AboutHomepage");
+    public static string AboutReleases => Get("AboutReleases");
+    public static string AboutLicense => Get("AboutLicense");
+    public static string AboutClose => Get("AboutClose");
+    public static string AboutThirdParty => Get("AboutThirdParty");
+    public static string AboutDisclaimer => Get("AboutDisclaimer");
     public static string AutoStartTitle => Get("AutoStartTitle");
     public static string BatteryLeft => Get("BatteryLeft");
     public static string BatteryRight => Get("BatteryRight");

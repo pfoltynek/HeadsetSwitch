@@ -24,6 +24,14 @@
   <data name="MenuBluetoothSettings" xml:space="preserve"><value>Configuración de Bluetooth…</value></data>
   <data name="MenuAutoStart" xml:space="preserve"><value>Iniciar con la sesión</value></data>
   <data name="MenuExit" xml:space="preserve"><value>Salir</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>Acerca de HeadsetSwitch…</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>Acerca de HeadsetSwitch</value></data>
+  <data name="AboutHomepage" xml:space="preserve"><value>Página del proyecto en GitHub</value></data>
+  <data name="AboutReleases" xml:space="preserve"><value>Versiones</value></data>
+  <data name="AboutLicense" xml:space="preserve"><value>Licencia MIT</value></data>
+  <data name="AboutClose" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="AboutThirdParty" xml:space="preserve"><value>Licencias de terceros</value></data>
+  <data name="AboutDisclaimer" xml:space="preserve"><value>HeadsetSwitch no está afiliado a Apple Inc. AirPods es una marca comercial de Apple Inc., registrada en EE. UU. y en otros países.</value></data>
   <data name="AutoStartTitle" xml:space="preserve"><value>Iniciar con la sesión</value></data>
   <data name="BatteryLeft" xml:space="preserve"><value>I</value></data>
   <data name="BatteryRight" xml:space="preserve"><value>D</value></data>

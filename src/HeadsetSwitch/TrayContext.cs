@@ -12,6 +12,7 @@ internal sealed class TrayContext : ApplicationContext
     private const int BusyPollMs = 1_000;
 
     private readonly ContextMenuStrip _menu = new();
+    private AboutForm? _about;
     private readonly SynchronizationContext _ui;
     private readonly NotifyIcon _tray;
     private readonly System.Windows.Forms.Timer _poll = new() { Interval = IdlePollMs };
@@ -366,6 +367,7 @@ internal sealed class TrayContext : ApplicationContext
         { Checked = AppSettings.AutoStart });
 
         _menu.Items.Add(new ToolStripMenuItem(Strings.MenuCheckUpdates, null, (_, _) => _ = CheckUpdatesAsync(manual: true)));
+        _menu.Items.Add(new ToolStripMenuItem(Strings.MenuAbout, null, (_, _) => ShowAbout()));
         _menu.Items.Add(new ToolStripMenuItem(Strings.MenuExit, null, (_, _) => ExitThread()));
 
         StyleMenu();
@@ -382,6 +384,18 @@ internal sealed class TrayContext : ApplicationContext
             item.DropDown.Opened += OnDropDownOpened;
             item.DropDown.HandleCreated += OnDropDownOpened;
         }
+    }
+
+    private void ShowAbout()
+    {
+        if (_about is { IsDisposed: false })
+        {
+            _about.Activate();
+            return;
+        }
+        _about = new AboutForm();
+        _about.Show();
+        _about.Activate();
     }
 
     // Dark/rounded window chrome is a per-window attribute: set when the handle is created (before the popup is

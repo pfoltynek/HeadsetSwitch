@@ -12,7 +12,7 @@ namespace HeadsetSwitch.E2ETests;
 public class MenuTests
 {
     private static AutomationElement Item(AppSession app, string name) =>
-        AppSession.WaitFor(() => app.AllItems().FirstOrDefault(i => i.Name == name), $"menu item '{name}'");
+        AppSession.WaitFor(() => app.AllItems().FirstOrDefault(i => (i.Name ?? "") == name), $"menu item '{name}'");
 
     private static void Expand(AutomationElement item)
     {
@@ -103,6 +103,22 @@ public class MenuTests
         using var app = AppSession.Start();
         var menu = app.OpenMenu();
         Assert.DoesNotContain(AppSession.Names(app.Items(menu)), n => n.Contains("9.9.9"));
+    }
+
+    [Fact]
+    public void About_Click_ShowsWindowWithVersionAndMit()
+    {
+        using var app = AppSession.Start();
+        app.OpenMenu();
+        Item(app, "About HeadsetSwitch…").Patterns.Invoke.Pattern.Invoke();
+
+        var window = AppSession.WaitFor(() => app.FramedWindows().FirstOrDefault(w =>
+            w.FindAllDescendants().Any(e => (e.Name ?? "").Contains("MIT"))), "About window");
+
+        var texts = window.FindAllDescendants().Select(e => e.Name ?? "").Where(t => t.Length > 0).ToArray();
+        Assert.Contains(texts, t => System.Text.RegularExpressions.Regex.IsMatch(t, @"\d+\.\d+\.\d+"));
+        Assert.DoesNotContain(texts, t => System.Text.RegularExpressions.Regex.IsMatch(t, @"\d+\.\d+\.\d+\+"));
+        window.Patterns.Window.Pattern.Close();
     }
 
     private static Color Capture(Point p)

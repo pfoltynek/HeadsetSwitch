@@ -96,21 +96,38 @@ public sealed class AppSession : IDisposable
         var desktop = _automation.GetDesktop();
         var cf = _automation.ConditionFactory;
         return desktop.FindAllChildren(cf.ByProcessId(_process.Id))
-            .FirstOrDefault(w => w.FindFirstDescendant(cf.ByControlType(ControlType.MenuItem)) is not null);
+            .FirstOrDefault(w => IsTrayMenu(w));
     }
+
+    /// <summary>A popup menu window: has menu items and no title bar (framed windows such as About expose only a system menu).</summary>
+    private bool IsTrayMenu(AutomationElement w)
+    {
+        var cf = _automation.ConditionFactory;
+        return w.FindFirstDescendant(cf.ByControlType(ControlType.TitleBar)) is null
+            && w.FindFirstDescendant(cf.ByControlType(ControlType.MenuItem)) is not null;
+    }
+
+    /// <summary>Framed top-level windows of the app (have a title bar), e.g. the About dialog.</summary>
+    public AutomationElement[] FramedWindows() =>
+        Windows().Where(w => w.FindFirstDescendant(_automation.ConditionFactory.ByControlType(ControlType.TitleBar)) is not null).ToArray();
 
     /// <summary>Menu items of every window of the app (root menu and open submenu popups).</summary>
     public AutomationElement[] AllItems()
     {
         var cf = _automation.ConditionFactory;
         return _automation.GetDesktop().FindAllChildren(cf.ByProcessId(_process.Id))
+            .Where(IsTrayMenu)
             .SelectMany(w => w.FindAllDescendants(cf.ByControlType(ControlType.MenuItem))).ToArray();
     }
+
+    /// <summary>Top-level windows of the app process.</summary>
+    public AutomationElement[] Windows() =>
+        _automation.GetDesktop().FindAllChildren(_automation.ConditionFactory.ByProcessId(_process.Id));
 
     public AutomationElement[] Items(AutomationElement window) =>
         window.FindAllDescendants(_automation.ConditionFactory.ByControlType(ControlType.MenuItem));
 
-    public static string[] Names(IEnumerable<AutomationElement> items) => items.Select(i => i.Name).ToArray();
+    public static string[] Names(IEnumerable<AutomationElement> items) => items.Select(i => i.Name ?? "").ToArray();
 
     public static T WaitFor<T>(Func<T?> probe, string what, int timeoutMs = 15_000) where T : class
     {

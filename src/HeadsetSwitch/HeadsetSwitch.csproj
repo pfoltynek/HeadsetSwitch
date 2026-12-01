@@ -23,6 +23,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="HeadsetSwitch.ThirdPartyNotices.md" />
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES-DOTNET.txt" LogicalName="HeadsetSwitch.ThirdPartyNotices.DotNet.txt" />
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES-VELOPACK.txt" LogicalName="HeadsetSwitch.ThirdPartyNotices.Velopack.txt" />
     <PackageReference Include="Velopack" Version="1.2.161" />
   </ItemGroup>
 
