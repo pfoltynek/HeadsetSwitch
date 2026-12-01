@@ -67,12 +67,13 @@ internal sealed class Win11MenuRenderer : ToolStripProfessionalRenderer
     protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
     {
         var color = e.Item.Enabled ? _palette.Text : _palette.DisabledText;
-        if (e.Item is UpdateMenuItem)
-        {
-            TextRenderer.DrawText(e.Graphics, e.Text, SemiboldFont(e.TextFont!), e.TextRectangle, color, e.TextFormat);
-            return;
-        }
-        TextRenderer.DrawText(e.Graphics, e.Text, e.TextFont, e.TextRectangle, color, e.TextFormat);
+        var font = e.Item is UpdateMenuItem ? SemiboldFont(e.TextFont!) : e.TextFont;
+        // WinForms lays the text rectangle out from the font's line height plus padding, which leaves the glyphs
+        // a pixel or two off the item's middle. Center over the whole item height instead.
+        var bounds = new Rectangle(e.TextRectangle.X, 0, e.TextRectangle.Width, e.Item.Height);
+        var flags = (e.TextFormat & ~(TextFormatFlags.Top | TextFormatFlags.Bottom))
+                    | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine;
+        TextRenderer.DrawText(e.Graphics, e.Text, font, bounds, color, flags);
     }
 
     private Font? _semibold;
