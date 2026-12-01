@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="NoDeviceTitle" xml:space="preserve"><value>Žádná Bluetooth sluchátka</value></data>
+  <data name="NoDeviceText" xml:space="preserve"><value>Nejdřív spáruj sluchátka v Nastavení → Bluetooth a zařízení.</value></data>
+  <data name="ConnectRejected" xml:space="preserve"><value>Windows odmítl připojení.</value></data>
+  <data name="DisconnectRejected" xml:space="preserve"><value>Windows odmítl odpojení.</value></data>
+  <data name="DefaultDeviceName" xml:space="preserve"><value>Sluchátka</value></data>
+  <data name="ConnectFailedApple" xml:space="preserve"><value>Nepodařilo se připojit. Jsou sluchátka vyndaná z pouzdra a nejsou připojená k jinému zařízení?</value></data>
+  <data name="ConnectFailedGeneric" xml:space="preserve"><value>Nepodařilo se připojit. Jsou sluchátka zapnutá, v dosahu a nejsou připojená k jinému zařízení?</value></data>
+  <data name="Battery" xml:space="preserve"><value>Baterie {0} %</value></data>
+  <data name="StatusNoDevice" xml:space="preserve"><value>žádné spárované zařízení</value></data>
+  <data name="StatusConnecting" xml:space="preserve"><value>připojuji…</value></data>
+  <data name="StatusDisconnecting" xml:space="preserve"><value>odpojuji…</value></data>
+  <data name="StatusConnected" xml:space="preserve"><value>připojeno</value></data>
+  <data name="StatusDisconnected" xml:space="preserve"><value>odpojeno</value></data>
+  <data name="MenuDisconnect" xml:space="preserve"><value>Odpojit</value></data>
+  <data name="MenuConnect" xml:space="preserve"><value>Připojit</value></data>
+  <data name="MenuDevices" xml:space="preserve"><value>Zařízení</value></data>
+  <data name="DeviceConnectedSuffix" xml:space="preserve"><value>{0} (připojeno)</value></data>
+  <data name="MenuBluetoothSettings" xml:space="preserve"><value>Nastavení Bluetooth…</value></data>
+  <data name="MenuAutoStart" xml:space="preserve"><value>Spouštět po přihlášení</value></data>
+  <data name="MenuExit" xml:space="preserve"><value>Ukončit</value></data>
+  <data name="AutoStartTitle" xml:space="preserve"><value>Automatické spouštění</value></data>
+  <data name="BatteryLeft" xml:space="preserve"><value>L</value></data>
+  <data name="BatteryRight" xml:space="preserve"><value>P</value></data>
+  <data name="BatteryCase" xml:space="preserve"><value>pouzdro</value></data>
+  <data name="CliNoDevice" xml:space="preserve"><value>Nebylo nalezeno žádné spárované Bluetooth audio zařízení.</value></data>
+  <data name="CliAlreadyConnected" xml:space="preserve"><value>'{0}' je již připojeno.</value></data>
+  <data name="CliAlreadyDisconnected" xml:space="preserve"><value>'{0}' je již odpojeno.</value></data>
+  <data name="CliReconnectAccepted" xml:space="preserve"><value>'{0}': připojení přijato {1}/{2} profily.</value></data>
+  <data name="CliDisconnectAccepted" xml:space="preserve"><value>'{0}': odpojení přijato {1}/{2} profily.</value></data>
+  <data name="CliDoneConnected" xml:space="preserve"><value>Hotovo: připojeno.</value></data>
+  <data name="CliDoneDisconnected" xml:space="preserve"><value>Hotovo: odpojeno.</value></data>
+  <data name="CliTimeout" xml:space="preserve"><value>Vypršel čas čekání na změnu stavu.</value></data>
+</root>

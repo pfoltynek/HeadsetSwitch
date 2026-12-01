@@ -24,6 +24,21 @@ internal static class AppSettings
         }
     }
 
+    /// <summary>"auto" (default), "en" or "cs".</summary>
+    public static string Language
+    {
+        get
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(SettingsKey);
+            return key?.GetValue("Language") as string ?? "auto";
+        }
+        set
+        {
+            using var key = Registry.CurrentUser.CreateSubKey(SettingsKey);
+            key.SetValue("Language", value);
+        }
+    }
+
     public static bool AutoStart
     {
         get
