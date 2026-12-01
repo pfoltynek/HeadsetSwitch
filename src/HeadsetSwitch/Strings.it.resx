@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="NoDeviceTitle" xml:space="preserve"><value>Nessuna cuffia Bluetooth</value></data>
+  <data name="NoDeviceText" xml:space="preserve"><value>Associa prima le cuffie in Impostazioni → Bluetooth e dispositivi.</value></data>
+  <data name="ConnectRejected" xml:space="preserve"><value>Windows ha rifiutato la connessione.</value></data>
+  <data name="DisconnectRejected" xml:space="preserve"><value>Windows ha rifiutato la disconnessione.</value></data>
+  <data name="DefaultDeviceName" xml:space="preserve"><value>Cuffie</value></data>
+  <data name="ConnectFailedApple" xml:space="preserve"><value>Impossibile connettersi. Le cuffie sono fuori dalla custodia e non connesse a un altro dispositivo?</value></data>
+  <data name="ConnectFailedGeneric" xml:space="preserve"><value>Impossibile connettersi. Le cuffie sono accese, nel raggio d’azione e non connesse a un altro dispositivo?</value></data>
+  <data name="Battery" xml:space="preserve"><value>Batteria {0} %</value></data>
+  <data name="StatusNoDevice" xml:space="preserve"><value>nessun dispositivo associato</value></data>
+  <data name="StatusConnecting" xml:space="preserve"><value>connessione in corso…</value></data>
+  <data name="StatusDisconnecting" xml:space="preserve"><value>disconnessione in corso…</value></data>
+  <data name="StatusConnected" xml:space="preserve"><value>connesso</value></data>
+  <data name="StatusDisconnected" xml:space="preserve"><value>disconnesso</value></data>
+  <data name="MenuDisconnect" xml:space="preserve"><value>Disconnetti</value></data>
+  <data name="MenuConnect" xml:space="preserve"><value>Connetti</value></data>
+  <data name="MenuDevices" xml:space="preserve"><value>Dispositivi</value></data>
+  <data name="DeviceConnectedSuffix" xml:space="preserve"><value>{0} (connesso)</value></data>
+  <data name="MenuBluetoothSettings" xml:space="preserve"><value>Impostazioni Bluetooth…</value></data>
+  <data name="MenuAutoStart" xml:space="preserve"><value>Avvia all’accesso</value></data>
+  <data name="MenuExit" xml:space="preserve"><value>Esci</value></data>
+  <data name="AutoStartTitle" xml:space="preserve"><value>Avvia all’accesso</value></data>
+  <data name="BatteryLeft" xml:space="preserve"><value>S</value></data>
+  <data name="BatteryRight" xml:space="preserve"><value>D</value></data>
+  <data name="BatteryCase" xml:space="preserve"><value>Custodia</value></data>
+  <data name="CliNoDevice" xml:space="preserve"><value>Nessun dispositivo audio Bluetooth associato trovato.</value></data>
+  <data name="CliAlreadyConnected" xml:space="preserve"><value>«{0}» è già connesso.</value></data>
+  <data name="CliAlreadyDisconnected" xml:space="preserve"><value>«{0}» è già disconnesso.</value></data>
+  <data name="CliReconnectAccepted" xml:space="preserve"><value>«{0}»: riconnessione accettata da {1}/{2} profili.</value></data>
+  <data name="CliDisconnectAccepted" xml:space="preserve"><value>«{0}»: disconnessione accettata da {1}/{2} profili.</value></data>
+  <data name="CliDoneConnected" xml:space="preserve"><value>Fatto: connesso.</value></data>
+  <data name="CliDoneDisconnected" xml:space="preserve"><value>Fatto: disconnesso.</value></data>
+  <data name="CliTimeout" xml:space="preserve"><value>Tempo scaduto in attesa del cambio di stato.</value></data>
+  <data name="LanguageAuto" xml:space="preserve"><value>Automatico</value></data>
+  <data name="MenuLanguage" xml:space="preserve"><value>Lingua</value></data>
+  <data name="FirstRunChooseHint" xml:space="preserve"><value>Scegli le cuffie dal menu dell’icona di HeadsetSwitch nell’area di notifica (Dispositivi).</value></data>
+  <data name="FirstRunPairHint" xml:space="preserve"><value>Nessuna cuffia associata trovata. Fai clic qui per aprire le impostazioni Bluetooth.</value></data>
+  <data name="MenuCheckUpdates" xml:space="preserve"><value>Verifica aggiornamenti</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Aggiornamento di HeadsetSwitch</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>Stai usando l’ultima versione.</value></data>
+  <data name="UpdateDownloaded" xml:space="preserve"><value>La versione {0} è stata scaricata e verrà installata alla chiusura o al riavvio di HeadsetSwitch.</value></data>
+  <data name="UpdateError" xml:space="preserve"><value>Impossibile verificare gli aggiornamenti. Riprova più tardi.</value></data>
+  <data name="UpdateNotInstalled" xml:space="preserve"><value>Gli aggiornamenti sono disponibili solo nella versione installata.</value></data>
+  <data name="UpdateInProgress" xml:space="preserve"><value>Una verifica degli aggiornamenti è già in corso.</value></data>
+</root>

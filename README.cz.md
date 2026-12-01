@@ -14,9 +14,11 @@ Malá aplikace v oznamovací oblasti Windows (u hodin), která jedním klikem p�
 ## Ovládání
 
 - **Levý klik**: připojit / odpojit
-- **Pravý klik**: menu se stavem, baterií, výběrem sluchátek, *Nastavení…*, *Spouštět po přihlášení*, *Zkontrolovat aktualizace* a *Ukončit*
+- **Pravý klik**: menu se stavem, baterií, *Zařízení* (výběr sluchátek), *Nastavení Bluetooth…*, *Jazyk*, *Spustit při přihlášení*, *Zkontrolovat aktualizace* a *Konec*
 
 Když je spárovaných sluchátek víc, vyberou se naposledy zvolená, jinak právě připojená, jinak první v seznamu.
+
+V podmenu *Jazyk* je *Automaticky* (jazyk Windows, pokud ho aplikace podporuje, jinak angličtina), English, Čeština, Slovenčina, Deutsch, Polski, Français, Español a Italiano.
 
 ## Jak to funguje
 
@@ -36,14 +38,10 @@ Omezení: sluchátka připojená jen přes Bluetooth LE Audio (bez klasického A
 
 Podporováno: Windows 10/11 na x64 i ARM64 (nativní sestavení, bez emulace). Instalátor pro svůj systém stáhněte ze stránky Releases na GitHub repozitáři a spusťte ho: `HeadsetSwitch-win-x64-Setup.exe` (x64) nebo `HeadsetSwitch-win-arm64-Setup.exe` (ARM64). Architekturu zjistíte v Nastavení → Systém → Informace → Typ systému. Každá architektura se aktualizuje jen z vlastních souborů vydání. Instaluje se jen pro aktuálního uživatele do `%LOCALAPPDATA%\HeadsetSwitch`, nepotřebuje admin práva ani nainstalované .NET. Přidá zástupce do nabídky Start a zapne spouštění po přihlášení. `Setup.exe` zatím není podepsaný, takže může zobrazit varování SmartScreen: klikněte na *Další informace* → *Přesto spustit*.
 
-- **První spuštění**: pokud ještě nejsou vybraná sluchátka, otevře se okno Nastavení pro jejich výběr. Když žádná nejsou spárovaná, nabídne odkaz do nastavení Bluetooth ve Windows.
+- **První spuštění**: oznámení vás vyzve, ať sluchátka vyberete v menu v oznamovací oblasti v položce *Zařízení*. Když žádná nejsou spárovaná, kliknutím na oznámení otevřete nastavení Bluetooth ve Windows.
 - **Aktualizace**: aplikace hledá novou verzi krátce po spuštění a pak denně, stáhne ji na pozadí a nainstaluje při ukončení aplikace. Lze také použít *Zkontrolovat aktualizace* v menu v oznamovací oblasti.
 - **Odinstalace**: Nastavení Windows → Aplikace → HeadsetSwitch. Odstraní i autostart a nastavení aplikace.
 - **Přechod z `install.ps1`**: `Setup.exe` odstraní starou instalaci v `%LOCALAPPDATA%\Programs\HeadsetSwitch` (ukončí její běžící instanci) a ponechá vybraná sluchátka i volbu autostartu.
-
-## Nastavení
-
-*Nastavení…* v menu v oznamovací oblasti: sluchátka k ovládání, *Spouštět po přihlášení* a jazyk (*Automaticky* / English / Čeština). Aplikace je lokalizovaná do angličtiny a češtiny.
 
 ## Příkazový řádek a diagnostika
 

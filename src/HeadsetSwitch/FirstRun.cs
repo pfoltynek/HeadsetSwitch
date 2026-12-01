@@ -2,13 +2,18 @@ using System.Diagnostics;
 
 namespace HeadsetSwitch;
 
-/// <summary>First-run wizard logic: when to force the Settings window open.</summary>
+internal enum FirstRunAction { None, ChooseHint, PairHint }
+
+/// <summary>First-run logic: which hint balloon (if any) to show after the first device enumeration.</summary>
 internal static class FirstRun
 {
     public const string BluetoothSettingsUri = "ms-settings:bluetooth";
 
-    public static bool ShouldShow(string? selectedDevice, bool firstRunDone, bool isCliInvocation) =>
-        !isCliInvocation && !firstRunDone && string.IsNullOrWhiteSpace(selectedDevice);
+    public static FirstRunAction Decide(string? selectedDevice, bool firstRunDone, bool isCli, int pairedCount)
+    {
+        if (isCli || firstRunDone || !string.IsNullOrWhiteSpace(selectedDevice)) return FirstRunAction.None;
+        return pairedCount > 0 ? FirstRunAction.ChooseHint : FirstRunAction.PairHint;
+    }
 
     public static void OpenBluetoothSettings()
     {

@@ -53,7 +53,7 @@ internal static class AppSettings
         }
     }
 
-    /// <summary>"auto" (default), "en" or "cs".</summary>
+    /// <summary>"auto" (default) or a code from Localization.SupportedLanguages.</summary>
     public static string Language
     {
         get

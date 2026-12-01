@@ -27,6 +27,8 @@ internal sealed class TrayContext : ApplicationContext
     private bool _refreshRunning;
     private bool _refreshQueued;
     private bool _trayPinned;
+    private bool _balloonOpensBluetooth;
+    private bool _firstRunHintPending = true;
     private readonly UpdateService _updates = new();
     private readonly System.Windows.Forms.Timer _updateTimer = new() { Interval = 60_000 };
 
@@ -77,8 +79,13 @@ internal sealed class TrayContext : ApplicationContext
         };
         _updateTimer.Start();
 
+        _tray.BalloonTipClicked += (_, _) =>
+        {
+            if (_balloonOpensBluetooth) FirstRun.OpenBluetoothSettings();
+        };
+        _tray.BalloonTipClosed += (_, _) => _balloonOpensBluetooth = false;
+
         _ = RefreshAsync();
-        ShowFirstRunWizard();
     }
 
     private static DateTimeOffset? SafeLastUpdateCheck()
@@ -105,18 +112,21 @@ internal sealed class TrayContext : ApplicationContext
         catch (Exception ex) { Log.Write($"Update check: {ex.GetType().Name} {ex.Message}"); }
     }
 
-    private void ShowFirstRunWizard()
+    private void ShowFirstRunHint()
     {
         try
         {
-            if (!FirstRun.ShouldShow(AppSettings.SelectedDevice, AppSettings.FirstRunDone, isCliInvocation: false)) return;
-            SettingsForm.ShowSingle(() => _ = RefreshAsync(), forceFront: true, onClosed: () =>
+            var action = FirstRun.Decide(AppSettings.SelectedDevice, AppSettings.FirstRunDone, isCli: false, _devices.Count);
+            if (action == FirstRunAction.None) return;
+            if (action == FirstRunAction.PairHint)
             {
-                try { AppSettings.FirstRunDone = true; }
-                catch (Exception ex) { Log.Write($"FirstRunDone: {ex.Message}"); }
-            });
+                Notify("HeadsetSwitch", Strings.FirstRunPairHint, ToolTipIcon.Info);
+                _balloonOpensBluetooth = true;
+            }
+            else Notify("HeadsetSwitch", Strings.FirstRunChooseHint, ToolTipIcon.Info);
+            AppSettings.FirstRunDone = true;
         }
-        catch (Exception ex) { Log.Write($"First run wizard: {ex.Message}"); }
+        catch (Exception ex) { Log.Write($"First run hint: {ex.Message}"); }
     }
 
     private void OnLanguageChanged() => _ui.Post(_ => UpdateTray(), null); // the menu is rebuilt on every Opening
@@ -137,6 +147,7 @@ internal sealed class TrayContext : ApplicationContext
             do
             {
                 _refreshQueued = false;
+                var enumerated = true;
                 try
                 {
                     _devices = await Task.Run(BluetoothAudio.GetDevices);
@@ -145,11 +156,13 @@ internal sealed class TrayContext : ApplicationContext
                 {
                     Log.Write($"Refresh failed: {ex}");
                     _devices = [];
+                    enumerated = false;
                 }
                 _current = SelectDevice(_devices);
                 CheckPending();
                 UpdateBatteryWatcher();
                 UpdateTray();
+                if (enumerated && _firstRunHintPending) { _firstRunHintPending = false; ShowFirstRunHint(); }
             } while (_refreshQueued);
         }
         finally
@@ -304,7 +317,7 @@ internal sealed class TrayContext : ApplicationContext
         _menu.Items.Add(new ToolStripMenuItem(Strings.MenuBluetoothSettings, null, (_, _) => OpenUri("ms-settings:bluetooth")));
         _menu.Items.Add(new ToolStripSeparator());
 
-        _menu.Items.Add(new ToolStripMenuItem(Strings.MenuSettings, null, (_, _) => SettingsForm.ShowSingle(() => _ = RefreshAsync())));
+        _menu.Items.Add(BuildLanguageMenu());
         _menu.Items.Add(new ToolStripMenuItem(Strings.MenuAutoStart, null, (_, _) =>
         {
             try { AppSettings.AutoStart = !AppSettings.AutoStart; }
@@ -318,6 +331,29 @@ internal sealed class TrayContext : ApplicationContext
         _ = RefreshAsync();
     }
 
+    private static ToolStripMenuItem BuildLanguageMenu()
+    {
+        string? stored;
+        try { stored = AppSettings.Language?.Trim().ToLowerInvariant(); }
+        catch (Exception ex) { Log.Write($"Read language setting: {ex.Message}"); stored = null; }
+        var explicitCode = Localization.SupportedLanguages.Any(l => l.Code == stored) ? stored : null;
+
+        var menu = new ToolStripMenuItem(Strings.MenuLanguage);
+        menu.DropDownItems.Add(LanguageItem(Strings.LanguageAuto, "auto", explicitCode is null));
+        foreach (var language in Localization.SupportedLanguages)
+            menu.DropDownItems.Add(LanguageItem(language.Endonym, language.Code, language.Code == explicitCode));
+        return menu;
+    }
+
+    private static ToolStripMenuItem LanguageItem(string text, string code, bool isChecked) =>
+        new(text, null, (_, _) =>
+        {
+            try { AppSettings.Language = code; }
+            catch (Exception ex) { Log.Write($"Save language setting: {ex.Message}"); }
+            Localization.Apply(code);
+        })
+        { Checked = isChecked, CheckOnClick = false };
+
     private static void OpenUri(string uri)
     {
         try { Process.Start(new ProcessStartInfo(uri) { UseShellExecute = true }); }
@@ -327,6 +363,7 @@ internal sealed class TrayContext : ApplicationContext
     private void Notify(string title, string text, ToolTipIcon icon)
     {
         Log.Write($"{title}: {text}");
+        _balloonOpensBluetooth = false;
         _tray.ShowBalloonTip(5000, title, text, icon);
     }
 

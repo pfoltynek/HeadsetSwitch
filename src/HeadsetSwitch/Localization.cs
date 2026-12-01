@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace HeadsetSwitch;
 
-/// <summary>Chooses the UI language (setting "auto" | "en" | "cs") and applies it process-wide.</summary>
+/// <summary>Chooses the UI language (setting "auto" or a supported language code) and applies it process-wide.</summary>
 internal static class Localization
 {
     /// <summary>Raised after <see cref="Apply"/> so the UI can rebuild its texts.</summary>
@@ -11,13 +11,23 @@ internal static class Localization
     // Captured before Apply overrides CurrentUICulture, so "auto" keeps following the OS.
     private static readonly CultureInfo OsCulture = CultureInfo.CurrentUICulture;
 
-    public static CultureInfo ResolveCulture(string? setting, CultureInfo osUiCulture) =>
-        setting?.Trim().ToLowerInvariant() switch
-        {
-            "en" => CultureInfo.GetCultureInfo("en"),
-            "cs" => CultureInfo.GetCultureInfo("cs"),
-            _ => osUiCulture.TwoLetterISOLanguageName == "cs" ? CultureInfo.GetCultureInfo("cs") : CultureInfo.GetCultureInfo("en"),
-        };
+    public sealed record Language(string Code, string Endonym);
+
+    /// <summary>Languages in menu order; English is the neutral resource, the rest are satellite assemblies.</summary>
+    public static readonly IReadOnlyList<Language> SupportedLanguages =
+    [
+        new("en", "English"), new("cs", "Čeština"), new("sk", "Slovenčina"), new("de", "Deutsch"),
+        new("pl", "Polski"), new("fr", "Français"), new("es", "Español"), new("it", "Italiano"),
+    ];
+
+    private static bool IsSupported(string? code) => SupportedLanguages.Any(l => l.Code == code);
+
+    public static CultureInfo ResolveCulture(string? setting, CultureInfo osUiCulture)
+    {
+        var code = setting?.Trim().ToLowerInvariant();
+        if (!IsSupported(code)) code = osUiCulture.TwoLetterISOLanguageName;
+        return CultureInfo.GetCultureInfo(IsSupported(code) ? code! : "en");
+    }
 
     /// <summary>Applies the language setting; null reads it from <see cref="AppSettings.Language"/>.</summary>
     public static void Apply(string? setting = null)

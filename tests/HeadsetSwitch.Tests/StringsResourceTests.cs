@@ -17,22 +17,40 @@ public class StringsResourceTests
         XDocument.Load(RepoFile(name)).Root!.Elements("data")
             .ToDictionary(d => (string)d.Attribute("name")!, d => (string?)d.Element("value") ?? "");
 
-    [Fact]
-    public void Resx_EnglishAndCzech_HaveSameKeys()
+    private static IEnumerable<string> LangFiles() =>
+        Directory.GetFiles(Path.GetDirectoryName(RepoFile("Strings.resx"))!, "Strings.*.resx")
+            .Select(Path.GetFileName)!;
+
+    public static IEnumerable<object[]> AllLangFiles() =>
+        new[] { "cs", "sk", "de", "pl", "fr", "es", "it" }.Select(c => new object[] { $"Strings.{c}.resx" });
+
+    [Theory]
+    [MemberData(nameof(AllLangFiles))]
+    public void Resx_Language_HasSameKeysAsEnglish(string file)
     {
         var en = Load("Strings.resx").Keys.OrderBy(k => k, StringComparer.Ordinal);
-        var cs = Load("Strings.cs.resx").Keys.OrderBy(k => k, StringComparer.Ordinal);
+        var other = Load(file).Keys.OrderBy(k => k, StringComparer.Ordinal);
         Assert.NotEmpty(en);
-        Assert.Equal(en, cs);
+        Assert.Equal(en, other);
     }
 
     [Theory]
     [InlineData("Strings.resx")]
-    [InlineData("Strings.cs.resx")]
+    [MemberData(nameof(AllLangFiles))]
     public void Resx_Values_AreNotEmpty(string file)
     {
         var empty = Load(file).Where(kv => string.IsNullOrWhiteSpace(kv.Value)).Select(kv => kv.Key).ToList();
         Assert.Empty(empty);
+    }
+
+    [Fact]
+    public void Resx_LanguageFiles_MatchSupportedLanguages()
+    {
+        var files = LangFiles().Select(f => f.Split('.')[1]).OrderBy(x => x, StringComparer.Ordinal);
+        var supported = Localization.SupportedLanguages.Select(l => l.Code).Where(c => c != "en")
+            .OrderBy(x => x, StringComparer.Ordinal);
+        Assert.Equal(supported, files);
+        Assert.Contains(Localization.SupportedLanguages, l => l.Code == "en");
     }
 
     [Fact]
@@ -45,11 +63,12 @@ public class StringsResourceTests
         Assert.Empty(keys.Except(props));
     }
 
-    [Fact]
-    public void Resx_EnglishAndCzech_HaveSamePlaceholders()
+    [Theory]
+    [MemberData(nameof(AllLangFiles))]
+    public void Resx_Language_HasSamePlaceholdersAsEnglish(string file)
     {
         var en = Load("Strings.resx");
-        var cs = Load("Strings.cs.resx");
+        var cs = Load(file);
         var bad = new List<string>();
         foreach (var (k, v) in en)
         {

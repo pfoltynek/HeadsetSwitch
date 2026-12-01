@@ -4,7 +4,7 @@
 
 - Skilly (`.claude/skills/`) a agenti (`.claude/agents/`) se píšou **anglicky**.
 - `README.md` je anglicky, `README.cz.md` česky. Obsah a pořadí sekcí obou souborů se drží stejné a mění se vždy oba najednou (agent `docs-sync`).
-- Aplikace je lokalizovaná do **angličtiny (výchozí) a češtiny**. Každý text viditelný uživateli (menu, okna, tooltipy, notifikace, chyby, instalátor) patří do resources v obou jazycích, nikdy ne natvrdo v kódu.
+- Aplikace je lokalizovaná do **osmi jazyků**: angličtiny (výchozí), češtiny, slovenštiny, němčiny, polštiny, francouzštiny, španělštiny a italštiny. Každý text viditelný uživateli (menu, okna, tooltipy, notifikace, chyby, instalátor) patří do resources v obou jazycích, nikdy ne natvrdo v kódu.
 - Úkoly v `todos/` a komunikace s uživatelem jsou česky.
 
 ## Instalace

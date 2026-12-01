@@ -3,7 +3,7 @@ using System.Resources;
 
 namespace HeadsetSwitch;
 
-/// <summary>Typed accessor for Strings.resx (English) / Strings.cs.resx (Czech).</summary>
+/// <summary>Typed accessor for Strings.resx (English) and the Strings.&lt;lang&gt;.resx satellites.</summary>
 internal static class Strings
 {
     private static readonly ResourceManager Manager = new("HeadsetSwitch.Strings", typeof(Strings).Assembly);
@@ -45,19 +45,10 @@ internal static class Strings
     public static string CliDoneConnected => Get("CliDoneConnected");
     public static string CliDoneDisconnected => Get("CliDoneDisconnected");
     public static string CliTimeout => Get("CliTimeout");
-    public static string MenuSettings => Get("MenuSettings");
-    public static string SettingsTitle => Get("SettingsTitle");
-    public static string SettingsHeadset => Get("SettingsHeadset");
-    public static string SettingsLoading => Get("SettingsLoading");
-    public static string SettingsNoDevices => Get("SettingsNoDevices");
-    public static string SettingsAutoStart => Get("SettingsAutoStart");
-    public static string SettingsLanguage => Get("SettingsLanguage");
-    public static string FirstRunNoHeadphones => Get("FirstRunNoHeadphones");
-    public static string FirstRunOpenBluetooth => Get("FirstRunOpenBluetooth");
     public static string LanguageAuto => Get("LanguageAuto");
-    public static string SettingsOk => Get("SettingsOk");
-    public static string SettingsCancel => Get("SettingsCancel");
-    public static string SettingsSaveFailed => Get("SettingsSaveFailed");
+    public static string MenuLanguage => Get("MenuLanguage");
+    public static string FirstRunChooseHint => Get("FirstRunChooseHint");
+    public static string FirstRunPairHint => Get("FirstRunPairHint");
     public static string MenuCheckUpdates => Get("MenuCheckUpdates");
     public static string UpdateInProgress => Get("UpdateInProgress");
     public static string UpdateTitle => Get("UpdateTitle");

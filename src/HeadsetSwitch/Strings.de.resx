@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="NoDeviceTitle" xml:space="preserve"><value>Keine Bluetooth-Kopfhörer</value></data>
+  <data name="NoDeviceText" xml:space="preserve"><value>Koppeln Sie Ihre Kopfhörer zuerst unter Einstellungen → Bluetooth &amp; Geräte.</value></data>
+  <data name="ConnectRejected" xml:space="preserve"><value>Windows hat die Verbindung abgelehnt.</value></data>
+  <data name="DisconnectRejected" xml:space="preserve"><value>Windows hat das Trennen abgelehnt.</value></data>
+  <data name="DefaultDeviceName" xml:space="preserve"><value>Kopfhörer</value></data>
+  <data name="ConnectFailedApple" xml:space="preserve"><value>Verbindung fehlgeschlagen. Sind die Kopfhörer aus dem Etui genommen und nicht mit einem anderen Gerät verbunden?</value></data>
+  <data name="ConnectFailedGeneric" xml:space="preserve"><value>Verbindung fehlgeschlagen. Sind die Kopfhörer eingeschaltet, in Reichweite und nicht mit einem anderen Gerät verbunden?</value></data>
+  <data name="Battery" xml:space="preserve"><value>Akku {0} %</value></data>
+  <data name="StatusNoDevice" xml:space="preserve"><value>kein gekoppeltes Gerät</value></data>
+  <data name="StatusConnecting" xml:space="preserve"><value>Verbindung wird hergestellt…</value></data>
+  <data name="StatusDisconnecting" xml:space="preserve"><value>Verbindung wird getrennt…</value></data>
+  <data name="StatusConnected" xml:space="preserve"><value>verbunden</value></data>
+  <data name="StatusDisconnected" xml:space="preserve"><value>getrennt</value></data>
+  <data name="MenuDisconnect" xml:space="preserve"><value>Trennen</value></data>
+  <data name="MenuConnect" xml:space="preserve"><value>Verbinden</value></data>
+  <data name="MenuDevices" xml:space="preserve"><value>Geräte</value></data>
+  <data name="DeviceConnectedSuffix" xml:space="preserve"><value>{0} (verbunden)</value></data>
+  <data name="MenuBluetoothSettings" xml:space="preserve"><value>Bluetooth-Einstellungen…</value></data>
+  <data name="MenuAutoStart" xml:space="preserve"><value>Beim Anmelden starten</value></data>
+  <data name="MenuExit" xml:space="preserve"><value>Beenden</value></data>
+  <data name="AutoStartTitle" xml:space="preserve"><value>Beim Anmelden starten</value></data>
+  <data name="BatteryLeft" xml:space="preserve"><value>L</value></data>
+  <data name="BatteryRight" xml:space="preserve"><value>R</value></data>
+  <data name="BatteryCase" xml:space="preserve"><value>Etui</value></data>
+  <data name="CliNoDevice" xml:space="preserve"><value>Kein gekoppeltes Bluetooth-Audiogerät gefunden.</value></data>
+  <data name="CliAlreadyConnected" xml:space="preserve"><value>„{0}“ ist bereits verbunden.</value></data>
+  <data name="CliAlreadyDisconnected" xml:space="preserve"><value>„{0}“ ist bereits getrennt.</value></data>
+  <data name="CliReconnectAccepted" xml:space="preserve"><value>„{0}“: Neuverbindung von {1}/{2} Profilen akzeptiert.</value></data>
+  <data name="CliDisconnectAccepted" xml:space="preserve"><value>„{0}“: Trennen von {1}/{2} Profilen akzeptiert.</value></data>
+  <data name="CliDoneConnected" xml:space="preserve"><value>Fertig: verbunden.</value></data>
+  <data name="CliDoneDisconnected" xml:space="preserve"><value>Fertig: getrennt.</value></data>
+  <data name="CliTimeout" xml:space="preserve"><value>Zeitüberschreitung beim Warten auf die Zustandsänderung.</value></data>
+  <data name="LanguageAuto" xml:space="preserve"><value>Automatisch</value></data>
+  <data name="MenuLanguage" xml:space="preserve"><value>Sprache</value></data>
+  <data name="FirstRunChooseHint" xml:space="preserve"><value>Wählen Sie Ihre Kopfhörer im Menü des HeadsetSwitch-Symbols im Infobereich aus (Geräte).</value></data>
+  <data name="FirstRunPairHint" xml:space="preserve"><value>Keine gekoppelten Kopfhörer gefunden. Klicken Sie hier, um die Bluetooth-Einstellungen zu öffnen.</value></data>
+  <data name="MenuCheckUpdates" xml:space="preserve"><value>Nach Updates suchen</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>HeadsetSwitch-Update</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>Sie verwenden die neueste Version.</value></data>
+  <data name="UpdateDownloaded" xml:space="preserve"><value>Version {0} wurde heruntergeladen und wird installiert, sobald HeadsetSwitch beendet oder neu gestartet wird.</value></data>
+  <data name="UpdateError" xml:space="preserve"><value>Die Suche nach Updates ist fehlgeschlagen. Bitte versuchen Sie es später erneut.</value></data>
+  <data name="UpdateNotInstalled" xml:space="preserve"><value>Updates sind nur in der installierten Version verfügbar.</value></data>
+  <data name="UpdateInProgress" xml:space="preserve"><value>Die Suche nach Updates läuft bereits.</value></data>
+</root>

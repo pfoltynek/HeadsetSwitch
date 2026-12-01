@@ -3,28 +3,36 @@ namespace HeadsetSwitch.Tests;
 public class FirstRunTests
 {
     [Fact]
-    public void ShouldShow_NoDeviceNotDoneTrayMode_ReturnsTrue() =>
-        Assert.True(FirstRun.ShouldShow(null, false, false));
+    public void Decide_NoDevicePairedExist_ReturnsChooseHint() =>
+        Assert.Equal(FirstRunAction.ChooseHint, FirstRun.Decide(null, false, false, 2));
+
+    [Fact]
+    public void Decide_NoDeviceNonePaired_ReturnsPairHint() =>
+        Assert.Equal(FirstRunAction.PairHint, FirstRun.Decide(null, false, false, 0));
 
     [Theory]
     [InlineData("")]
     [InlineData("   ")]
-    public void ShouldShow_BlankDevice_TreatedAsNoDevice(string dev) =>
-        Assert.True(FirstRun.ShouldShow(dev, false, false));
+    public void Decide_BlankDevice_TreatedAsNoDevice(string dev) =>
+        Assert.Equal(FirstRunAction.ChooseHint, FirstRun.Decide(dev, false, false, 1));
 
     [Fact]
-    public void ShouldShow_DeviceStored_ReturnsFalse() =>
-        Assert.False(FirstRun.ShouldShow("dev-1", false, false));
+    public void Decide_NegativePairedCount_ReturnsPairHint() =>
+        Assert.Equal(FirstRunAction.PairHint, FirstRun.Decide(null, false, false, -1));
 
     [Fact]
-    public void ShouldShow_AlreadyShownAndNoDevice_ReturnsFalse() =>
-        Assert.False(FirstRun.ShouldShow(null, true, false));
+    public void Decide_DeviceStored_ReturnsNone() =>
+        Assert.Equal(FirstRunAction.None, FirstRun.Decide("dev-1", false, false, 3));
 
     [Fact]
-    public void ShouldShow_CliInvocation_ReturnsFalse() =>
-        Assert.False(FirstRun.ShouldShow(null, false, true));
+    public void Decide_AlreadyDone_ReturnsNone() =>
+        Assert.Equal(FirstRunAction.None, FirstRun.Decide(null, true, false, 3));
 
     [Fact]
-    public void ShouldShow_DeviceStoredAndDone_ReturnsFalse() =>
-        Assert.False(FirstRun.ShouldShow("dev-1", true, true));
+    public void Decide_CliInvocation_ReturnsNone() =>
+        Assert.Equal(FirstRunAction.None, FirstRun.Decide(null, false, true, 0));
+
+    [Fact]
+    public void Decide_DeviceStoredAndDoneCli_ReturnsNone() =>
+        Assert.Equal(FirstRunAction.None, FirstRun.Decide("dev-1", true, true, 0));
 }

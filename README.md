@@ -14,9 +14,11 @@ A small Windows tray app (next to the clock) that connects or disconnects paired
 ## Usage
 
 - **Left click**: connect / disconnect
-- **Right click**: menu with state, battery, headphone selection, *Settings…*, *Start at sign-in*, *Check for updates* and *Exit*
+- **Right click**: menu with state, battery, *Devices* (headphone selection), *Bluetooth settings…*, *Language*, *Start at sign-in*, *Check for updates* and *Exit*
 
 When several headphones are paired, the last selected one is used, otherwise the one currently connected, otherwise the first in the list.
+
+The *Language* submenu offers *Automatic* (the Windows language if the app supports it, otherwise English), English, Čeština, Slovenčina, Deutsch, Polski, Français, Español and Italiano.
 
 ## How it works
 
@@ -36,14 +38,10 @@ Limitation: headphones connected only over Bluetooth LE Audio (without classic A
 
 Supported: Windows 10/11 on x64 and ARM64 (native builds, no emulation). Download the installer for your system from the Releases page of the GitHub repository and run it: `HeadsetSwitch-win-x64-Setup.exe` (x64) or `HeadsetSwitch-win-arm64-Setup.exe` (ARM64). To find your architecture, open Settings → System → About → System type. Each architecture is updated only from its own release files. It installs for the current user only into `%LOCALAPPDATA%\HeadsetSwitch`, needs no admin rights and no installed .NET. It adds a Start menu shortcut and enables start at sign-in. `Setup.exe` is not code-signed yet, so Windows SmartScreen may warn: click *More info* → *Run anyway*.
 
-- **First run**: if no headphones are selected yet, the Settings window opens to pick them. If none are paired, it links to the Windows Bluetooth settings.
+- **First run**: a notification asks you to choose the headphones in the tray menu *Devices*. If none are paired, click it to open the Windows Bluetooth settings.
 - **Updates**: the app checks for a new version shortly after start and then daily, downloads it in the background and installs it when the app exits. You can also use *Check for updates* in the tray menu.
 - **Uninstall**: Windows Settings → Apps → HeadsetSwitch. This also removes autostart and the app settings.
 - **Upgrading from `install.ps1`**: running `Setup.exe` removes the old install in `%LOCALAPPDATA%\Programs\HeadsetSwitch` (stopping its running instance) and keeps your selected headphones and autostart choice.
-
-## Settings
-
-*Settings…* in the tray menu: the headphones to control, *Start after sign-in*, and the language (*Automatic* / English / Čeština). The app is localized to English and Czech.
 
 ## Command line and diagnostics
 
