@@ -43,6 +43,8 @@
   <data name="SettingsNoDevices" xml:space="preserve"><value>Žádná spárovaná sluchátka</value></data>
   <data name="SettingsAutoStart" xml:space="preserve"><value>Spouštět po přihlášení</value></data>
   <data name="SettingsLanguage" xml:space="preserve"><value>Jazyk:</value></data>
+  <data name="FirstRunNoHeadphones" xml:space="preserve"><value>Nebyla nalezena žádná spárovaná Bluetooth sluchátka. Spárujte je ve Windows a pak toto okno znovu otevřete.</value></data>
+  <data name="FirstRunOpenBluetooth" xml:space="preserve"><value>Otevřít nastavení Bluetooth</value></data>
   <data name="LanguageAuto" xml:space="preserve"><value>Automaticky</value></data>
   <data name="SettingsOk" xml:space="preserve"><value>OK</value></data>
   <data name="SettingsCancel" xml:space="preserve"><value>Zrušit</value></data>

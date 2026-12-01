@@ -10,11 +10,13 @@ internal sealed class SettingsForm : Form
     private readonly ComboBox _language = new() { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill };
     private readonly Button _ok = new() { AutoSize = true, DialogResult = DialogResult.OK, Enabled = false };
     private readonly Button _cancel = new() { AutoSize = true, DialogResult = DialogResult.Cancel };
+    private readonly Label _noHeadphones = new() { AutoSize = true, Visible = false, MaximumSize = new Size(400, 0) };
+    private readonly Button _openBluetooth = new() { AutoSize = true, Visible = false };
     private readonly Action? _onSaved;
     private List<BtAudioDevice> _list = [];
     private bool _devicesLoaded;
 
-    private SettingsForm(Action? onSaved)
+    private SettingsForm(Action? onSaved, Action? onClosed, bool forceFront)
     {
         _onSaved = onSaved;
         AutoScaleMode = AutoScaleMode.Dpi;
@@ -40,6 +42,9 @@ internal sealed class SettingsForm : Form
         _ok.Text = Strings.SettingsOk;
         _cancel.Text = Strings.SettingsCancel;
         _ok.Click += OnOk;
+        _noHeadphones.Text = Strings.FirstRunNoHeadphones;
+        _openBluetooth.Text = Strings.FirstRunOpenBluetooth;
+        _openBluetooth.Click += (_, _) => FirstRun.OpenBluetoothSettings();
 
         var buttons = new FlowLayoutPanel
         {
@@ -51,6 +56,8 @@ internal sealed class SettingsForm : Form
         var layout = new TableLayoutPanel { AutoSize = true, ColumnCount = 1, Dock = DockStyle.Fill, MinimumSize = new Size(0, 0) };
         layout.Controls.Add(Label(Strings.SettingsHeadset));
         layout.Controls.Add(_devices);
+        layout.Controls.Add(_noHeadphones);
+        layout.Controls.Add(_openBluetooth);
         layout.Controls.Add(_autoStart);
         layout.Controls.Add(Label(Strings.SettingsLanguage));
         layout.Controls.Add(_language);
@@ -59,13 +66,21 @@ internal sealed class SettingsForm : Form
         Controls.Add(layout);
 
         Shown += async (_, _) => await LoadDevicesAsync();
-        FormClosed += (_, _) => _instance = null;
+        if (forceFront)
+            Shown += (_, _) =>
+            {
+                // At sign-in the foreground lock can keep the window behind others.
+                TopMost = true;
+                TopMost = false;
+                Activate();
+            };
+        FormClosed += (_, _) => { _instance = null; onClosed?.Invoke(); };
     }
 
     private static Label Label(string text) => new() { Text = text, AutoSize = true, Margin = new Padding(3, 9, 3, 3) };
 
     /// <summary>Opens the window, or activates the existing one. <paramref name="onSaved"/> runs after OK saved the settings.</summary>
-    public static void ShowSingle(Action? onSaved = null)
+    public static void ShowSingle(Action? onSaved = null, Action? onClosed = null, bool forceFront = false)
     {
         if (_instance is { IsDisposed: false } existing)
         {
@@ -73,7 +88,7 @@ internal sealed class SettingsForm : Form
             existing.Activate();
             return;
         }
-        _instance = new SettingsForm(onSaved);
+        _instance = new SettingsForm(onSaved, onClosed, forceFront);
         _instance.Show();
     }
 
@@ -87,6 +102,7 @@ internal sealed class SettingsForm : Form
         _devices.Items.Clear();
         if (_list.Count == 0)
         {
+            _noHeadphones.Visible = _openBluetooth.Visible = SettingsViewModel.ShowNoHeadphonesHint(_list);
             _devices.Items.Add(Strings.SettingsNoDevices);
             _devices.SelectedIndex = 0;
         }

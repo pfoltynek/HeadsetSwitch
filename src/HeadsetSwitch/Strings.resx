@@ -43,6 +43,8 @@
   <data name="SettingsNoDevices" xml:space="preserve"><value>No paired headphones</value></data>
   <data name="SettingsAutoStart" xml:space="preserve"><value>Start after sign-in</value></data>
   <data name="SettingsLanguage" xml:space="preserve"><value>Language:</value></data>
+  <data name="FirstRunNoHeadphones" xml:space="preserve"><value>No paired Bluetooth headphones found. Pair your headphones in Windows, then reopen this window.</value></data>
+  <data name="FirstRunOpenBluetooth" xml:space="preserve"><value>Open Bluetooth settings</value></data>
   <data name="LanguageAuto" xml:space="preserve"><value>Automatic</value></data>
   <data name="SettingsOk" xml:space="preserve"><value>OK</value></data>
   <data name="SettingsCancel" xml:space="preserve"><value>Cancel</value></data>
