@@ -82,31 +82,37 @@ internal static class AppSettings
     public static void DeleteAll() => Registry.CurrentUser.DeleteSubKeyTree(SettingsKey, throwOnMissingSubKey: false);
 
     /// <summary>
-    /// Shows the tray icon next to the clock instead of the ^ overflow, once per install,
-    /// so a later manual unpin by the user is respected. Explorer creates the
-    /// NotifyIconSettings entry some time after the icon first appears, so callers retry.
+    /// Shows the tray icon next to the clock instead of the ^ overflow, but only when our
+    /// NotifyIconSettings entry has no IsPromoted yet (a manual hide is respected; a new entry
+    /// after an update inherits the choice from the previous one). Explorer creates the entry
+    /// some time after the icon first appears, so callers retry until this returns true.
     /// </summary>
-    /// <returns>true when done (now or earlier).</returns>
+    /// <returns>true when our entry was found and is settled.</returns>
     public static bool TryPinTrayIconOnce()
     {
-        using var settings = Registry.CurrentUser.CreateSubKey(SettingsKey);
-        if (settings.GetValue("TrayPinned") is int pinned && pinned != 0) return true;
+        if (Environment.ProcessPath is not { } exe) return true;
 
         using var root = Registry.CurrentUser.OpenSubKey(@"Control Panel\NotifyIconSettings");
         if (root is null) return false;
 
+        var entries = new List<NotifyIconEntry>();
         foreach (var name in root.GetSubKeyNames())
         {
-            using var entry = root.OpenSubKey(name, writable: true);
-            if (entry?.GetValue("ExecutablePath") is not string path ||
-                !string.Equals(path, Environment.ProcessPath, StringComparison.OrdinalIgnoreCase))
-                continue;
-
-            entry.SetValue("IsPromoted", 1, RegistryValueKind.DWord);
-            settings.SetValue("TrayPinned", 1, RegistryValueKind.DWord);
-            return true;
+            using var entry = root.OpenSubKey(name);
+            if (entry is null) continue;
+            entries.Add(new NotifyIconEntry(name,
+                entry.GetValue("ExecutablePath") as string,
+                entry.GetValue("IsPromoted") as int?));
         }
-        return false;
+
+        var decision = TrayPromotion.Decide(entries, exe,
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
+        if (decision.TargetId is null) return false;
+        if (decision.Value is not { } value) return true;
+
+        using var target = root.OpenSubKey(decision.TargetId, writable: true);
+        target?.SetValue("IsPromoted", value, RegistryValueKind.DWord);
+        return true;
     }
 
     /// <summary>Keeps the Run entry pointing at the current exe if the app was moved.</summary>
