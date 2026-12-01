@@ -1,0 +1,15 @@
+{{#each overview}}{{count}}x {{{name}}} ({{{id}}})
+{{/each}}
+
+{{#each licenses}}
+================================================================================
+{{{name}}}
+Used by:
+{{#each used_by}}  - {{{crate.name}}} {{{crate.version}}}
+{{/each}}
+--------------------------------------------------------------------------------
+{{#each used_by}}{{#if crate.authors}}Copyright holders of {{{crate.name}}}: {{{crate.authors}}}
+{{/if}}{{/each}}
+{{{text}}}
+
+{{/each}}

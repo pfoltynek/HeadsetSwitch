@@ -81,4 +81,4 @@ Releases are built by GitHub Actions from a `v<version>` tag.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Licenses of the bundled third-party components are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and in the tray menu under **About HeadsetSwitch…**.

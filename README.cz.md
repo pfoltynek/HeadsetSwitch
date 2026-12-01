@@ -81,4 +81,4 @@ Vydání sestavuje GitHub Actions z tagu `v<verze>`.
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE). Licence přibalených komponent třetích stran jsou v [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) a v nabídce v oznamovací oblasti pod **O aplikaci HeadsetSwitch…**.

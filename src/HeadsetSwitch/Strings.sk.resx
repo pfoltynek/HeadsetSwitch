@@ -24,6 +24,14 @@
   <data name="MenuBluetoothSettings" xml:space="preserve"><value>Nastavenia Bluetooth…</value></data>
   <data name="MenuAutoStart" xml:space="preserve"><value>Spustiť pri prihlásení</value></data>
   <data name="MenuExit" xml:space="preserve"><value>Ukončiť</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>O aplikácii HeadsetSwitch…</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>O aplikácii HeadsetSwitch</value></data>
+  <data name="AboutHomepage" xml:space="preserve"><value>Stránka projektu na GitHube</value></data>
+  <data name="AboutReleases" xml:space="preserve"><value>Vydania</value></data>
+  <data name="AboutLicense" xml:space="preserve"><value>Licencia MIT</value></data>
+  <data name="AboutClose" xml:space="preserve"><value>Zavrieť</value></data>
+  <data name="AboutThirdParty" xml:space="preserve"><value>Licencie tretích strán</value></data>
+  <data name="AboutDisclaimer" xml:space="preserve"><value>HeadsetSwitch nie je nijako spojený so spoločnosťou Apple Inc. AirPods je ochranná známka spoločnosti Apple Inc., registrovaná v USA a ďalších krajinách.</value></data>
   <data name="AutoStartTitle" xml:space="preserve"><value>Spustiť pri prihlásení</value></data>
   <data name="BatteryLeft" xml:space="preserve"><value>L</value></data>
   <data name="BatteryRight" xml:space="preserve"><value>P</value></data>
