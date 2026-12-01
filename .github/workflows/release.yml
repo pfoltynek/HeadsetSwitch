@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      VERSION: ${{ github.ref_name }}
+      REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet tool restore
+      - run: dotnet test tests/HeadsetSwitch.Tests -c Release
+
+      # Both RIDs run sequentially in one job and upload into the same release (--merge),
+      # so there is no race between two jobs creating the release.
+      - name: Package and upload
+        shell: pwsh
+        run: |
+          $version = $env:VERSION.TrimStart('v')
+          foreach ($rid in 'win-x64', 'win-arm64') {
+            $dir = "releases/$rid"
+            # Previous release is needed only for delta packages; the first release has none.
+            dotnet vpk download github --repoUrl $env:REPO_URL --channel $rid --outputDir $dir --token $env:GH_TOKEN
+            if ($LASTEXITCODE -ne 0) { Write-Host "No previous release for $rid, skipping deltas."; $global:LASTEXITCODE = 0 }
+
+            ./scripts/pack.ps1 -Version $version -Rid $rid -OutputDir releases
+            if ($LASTEXITCODE -ne 0) { throw "pack.ps1 failed for $rid" }
+
+            dotnet vpk upload github --repoUrl $env:REPO_URL --channel $rid --outputDir $dir `
+              --token $env:GH_TOKEN --publish --merge `
+              --releaseName "HeadsetSwitch $version" --tag "v$version"
+            if ($LASTEXITCODE -ne 0) { throw "vpk upload failed for $rid" }
+          }
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

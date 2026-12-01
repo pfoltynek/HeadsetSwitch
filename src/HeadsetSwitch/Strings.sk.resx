@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="NoDeviceTitle" xml:space="preserve"><value>Žiadne Bluetooth slúchadlá</value></data>
+  <data name="NoDeviceText" xml:space="preserve"><value>Najprv spárujte slúchadlá v Nastaveniach → Bluetooth a zariadenia.</value></data>
+  <data name="ConnectRejected" xml:space="preserve"><value>Windows odmietol pripojenie.</value></data>
+  <data name="DisconnectRejected" xml:space="preserve"><value>Windows odmietol odpojenie.</value></data>
+  <data name="DefaultDeviceName" xml:space="preserve"><value>Slúchadlá</value></data>
+  <data name="ConnectFailedApple" xml:space="preserve"><value>Nepodarilo sa pripojiť. Sú slúchadlá vybraté z puzdra a nie sú pripojené k inému zariadeniu?</value></data>
+  <data name="ConnectFailedGeneric" xml:space="preserve"><value>Nepodarilo sa pripojiť. Sú slúchadlá zapnuté, v dosahu a nie sú pripojené k inému zariadeniu?</value></data>
+  <data name="Battery" xml:space="preserve"><value>Batéria {0} %</value></data>
+  <data name="StatusNoDevice" xml:space="preserve"><value>žiadne spárované zariadenie</value></data>
+  <data name="StatusConnecting" xml:space="preserve"><value>pripája sa…</value></data>
+  <data name="StatusDisconnecting" xml:space="preserve"><value>odpája sa…</value></data>
+  <data name="StatusConnected" xml:space="preserve"><value>pripojené</value></data>
+  <data name="StatusDisconnected" xml:space="preserve"><value>odpojené</value></data>
+  <data name="MenuDisconnect" xml:space="preserve"><value>Odpojiť</value></data>
+  <data name="MenuConnect" xml:space="preserve"><value>Pripojiť</value></data>
+  <data name="MenuDevices" xml:space="preserve"><value>Zariadenia</value></data>
+  <data name="DeviceConnectedSuffix" xml:space="preserve"><value>{0} (pripojené)</value></data>
+  <data name="MenuBluetoothSettings" xml:space="preserve"><value>Nastavenia Bluetooth…</value></data>
+  <data name="MenuAutoStart" xml:space="preserve"><value>Spustiť pri prihlásení</value></data>
+  <data name="MenuExit" xml:space="preserve"><value>Ukončiť</value></data>
+  <data name="AutoStartTitle" xml:space="preserve"><value>Spustiť pri prihlásení</value></data>
+  <data name="BatteryLeft" xml:space="preserve"><value>L</value></data>
+  <data name="BatteryRight" xml:space="preserve"><value>P</value></data>
+  <data name="BatteryCase" xml:space="preserve"><value>Puzdro</value></data>
+  <data name="CliNoDevice" xml:space="preserve"><value>Nenašlo sa žiadne spárované Bluetooth audio zariadenie.</value></data>
+  <data name="CliAlreadyConnected" xml:space="preserve"><value>„{0}“ je už pripojené.</value></data>
+  <data name="CliAlreadyDisconnected" xml:space="preserve"><value>„{0}“ je už odpojené.</value></data>
+  <data name="CliReconnectAccepted" xml:space="preserve"><value>„{0}“: opätovné pripojenie prijali profily {1}/{2}.</value></data>
+  <data name="CliDisconnectAccepted" xml:space="preserve"><value>„{0}“: odpojenie prijali profily {1}/{2}.</value></data>
+  <data name="CliDoneConnected" xml:space="preserve"><value>Hotovo: pripojené.</value></data>
+  <data name="CliDoneDisconnected" xml:space="preserve"><value>Hotovo: odpojené.</value></data>
+  <data name="CliTimeout" xml:space="preserve"><value>Vypršal čas čakania na zmenu stavu.</value></data>
+  <data name="LanguageAuto" xml:space="preserve"><value>Automaticky</value></data>
+  <data name="MenuLanguage" xml:space="preserve"><value>Jazyk</value></data>
+  <data name="FirstRunChooseHint" xml:space="preserve"><value>Vyberte slúchadlá v ponuke ikony HeadsetSwitch v oblasti oznámení (Zariadenia).</value></data>
+  <data name="FirstRunPairHint" xml:space="preserve"><value>Nenašli sa žiadne spárované slúchadlá. Kliknutím otvoríte nastavenia Bluetooth.</value></data>
+  <data name="MenuCheckUpdates" xml:space="preserve"><value>Skontrolovať aktualizácie</value></data>
+  <data name="MenuUpdateRestart" xml:space="preserve"><value>Aktualizovať na verziu {0} a reštartovať</value></data>
+  <data name="TrayUpdateReady" xml:space="preserve"><value>Aktualizácia {0} pripravená</value></data>
+  <data name="UpdateApplyFailed" xml:space="preserve"><value>Aktualizáciu sa nepodarilo použiť. Nainštaluje sa pri ukončení aplikácie.</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Aktualizácia HeadsetSwitch</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>Používate najnovšiu verziu.</value></data>
+  <data name="UpdateDownloaded" xml:space="preserve"><value>Verzia {0} bola stiahnutá a nainštaluje sa pri ukončení alebo reštarte HeadsetSwitch.</value></data>
+  <data name="UpdateError" xml:space="preserve"><value>Aktualizácie sa nepodarilo skontrolovať. Skúste to prosím neskôr.</value></data>
+  <data name="UpdateNotInstalled" xml:space="preserve"><value>Aktualizácie sú dostupné len v nainštalovanej verzii.</value></data>
+  <data name="UpdateInProgress" xml:space="preserve"><value>Kontrola aktualizácií už prebieha.</value></data>
+</root>

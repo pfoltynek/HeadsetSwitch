@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="NoDeviceTitle" xml:space="preserve"><value>Brak słuchawek Bluetooth</value></data>
+  <data name="NoDeviceText" xml:space="preserve"><value>Najpierw sparuj słuchawki w Ustawieniach → Bluetooth i urządzenia.</value></data>
+  <data name="ConnectRejected" xml:space="preserve"><value>System Windows odrzucił połączenie.</value></data>
+  <data name="DisconnectRejected" xml:space="preserve"><value>System Windows odrzucił rozłączenie.</value></data>
+  <data name="DefaultDeviceName" xml:space="preserve"><value>Słuchawki</value></data>
+  <data name="ConnectFailedApple" xml:space="preserve"><value>Nie udało się połączyć. Czy słuchawki są wyjęte z etui i nie są połączone z innym urządzeniem?</value></data>
+  <data name="ConnectFailedGeneric" xml:space="preserve"><value>Nie udało się połączyć. Czy słuchawki są włączone, w zasięgu i nie są połączone z innym urządzeniem?</value></data>
+  <data name="Battery" xml:space="preserve"><value>Bateria {0} %</value></data>
+  <data name="StatusNoDevice" xml:space="preserve"><value>brak sparowanego urządzenia</value></data>
+  <data name="StatusConnecting" xml:space="preserve"><value>łączenie…</value></data>
+  <data name="StatusDisconnecting" xml:space="preserve"><value>rozłączanie…</value></data>
+  <data name="StatusConnected" xml:space="preserve"><value>połączono</value></data>
+  <data name="StatusDisconnected" xml:space="preserve"><value>rozłączono</value></data>
+  <data name="MenuDisconnect" xml:space="preserve"><value>Rozłącz</value></data>
+  <data name="MenuConnect" xml:space="preserve"><value>Połącz</value></data>
+  <data name="MenuDevices" xml:space="preserve"><value>Urządzenia</value></data>
+  <data name="DeviceConnectedSuffix" xml:space="preserve"><value>{0} (połączono)</value></data>
+  <data name="MenuBluetoothSettings" xml:space="preserve"><value>Ustawienia Bluetooth…</value></data>
+  <data name="MenuAutoStart" xml:space="preserve"><value>Uruchom po zalogowaniu</value></data>
+  <data name="MenuExit" xml:space="preserve"><value>Zakończ</value></data>
+  <data name="AutoStartTitle" xml:space="preserve"><value>Uruchom po zalogowaniu</value></data>
+  <data name="BatteryLeft" xml:space="preserve"><value>L</value></data>
+  <data name="BatteryRight" xml:space="preserve"><value>P</value></data>
+  <data name="BatteryCase" xml:space="preserve"><value>Etui</value></data>
+  <data name="CliNoDevice" xml:space="preserve"><value>Nie znaleziono sparowanego urządzenia audio Bluetooth.</value></data>
+  <data name="CliAlreadyConnected" xml:space="preserve"><value>„{0}” jest już połączone.</value></data>
+  <data name="CliAlreadyDisconnected" xml:space="preserve"><value>„{0}” jest już rozłączone.</value></data>
+  <data name="CliReconnectAccepted" xml:space="preserve"><value>„{0}”: ponowne połączenie zaakceptowało {1}/{2} profili.</value></data>
+  <data name="CliDisconnectAccepted" xml:space="preserve"><value>„{0}”: rozłączenie zaakceptowało {1}/{2} profili.</value></data>
+  <data name="CliDoneConnected" xml:space="preserve"><value>Gotowe: połączono.</value></data>
+  <data name="CliDoneDisconnected" xml:space="preserve"><value>Gotowe: rozłączono.</value></data>
+  <data name="CliTimeout" xml:space="preserve"><value>Upłynął limit czasu oczekiwania na zmianę stanu.</value></data>
+  <data name="LanguageAuto" xml:space="preserve"><value>Automatycznie</value></data>
+  <data name="MenuLanguage" xml:space="preserve"><value>Język</value></data>
+  <data name="FirstRunChooseHint" xml:space="preserve"><value>Wybierz słuchawki w menu ikony HeadsetSwitch w obszarze powiadomień (Urządzenia).</value></data>
+  <data name="FirstRunPairHint" xml:space="preserve"><value>Nie znaleziono sparowanych słuchawek. Kliknij tutaj, aby otworzyć ustawienia Bluetooth.</value></data>
+  <data name="MenuCheckUpdates" xml:space="preserve"><value>Sprawdź aktualizacje</value></data>
+  <data name="MenuUpdateRestart" xml:space="preserve"><value>Zaktualizuj do wersji {0} i uruchom ponownie</value></data>
+  <data name="TrayUpdateReady" xml:space="preserve"><value>Aktualizacja {0} gotowa</value></data>
+  <data name="UpdateApplyFailed" xml:space="preserve"><value>Nie udało się zastosować aktualizacji. Zostanie zainstalowana po zamknięciu aplikacji.</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Aktualizacja HeadsetSwitch</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>Używasz najnowszej wersji.</value></data>
+  <data name="UpdateDownloaded" xml:space="preserve"><value>Wersja {0} została pobrana i zostanie zainstalowana po zamknięciu lub ponownym uruchomieniu HeadsetSwitch.</value></data>
+  <data name="UpdateError" xml:space="preserve"><value>Nie udało się sprawdzić aktualizacji. Spróbuj ponownie później.</value></data>
+  <data name="UpdateNotInstalled" xml:space="preserve"><value>Aktualizacje są dostępne tylko w zainstalowanej wersji.</value></data>
+  <data name="UpdateInProgress" xml:space="preserve"><value>Sprawdzanie aktualizacji jest już w toku.</value></data>
+</root>
