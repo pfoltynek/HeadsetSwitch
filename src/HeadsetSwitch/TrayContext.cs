@@ -27,6 +27,8 @@ internal sealed class TrayContext : ApplicationContext
     private bool _refreshRunning;
     private bool _refreshQueued;
     private bool _trayPinned;
+    private readonly UpdateService _updates = new();
+    private readonly System.Windows.Forms.Timer _updateTimer = new() { Interval = 60_000 };
 
     public TrayContext()
     {
@@ -67,8 +69,40 @@ internal sealed class TrayContext : ApplicationContext
         AppSettings.RefreshAutoStartPath();
         PinTrayIcon();
 
+        _updateTimer.Tick += (_, _) =>
+        {
+            _updateTimer.Interval = (int)UpdateService.CheckInterval.TotalMilliseconds;
+            if (UpdateSchedule.IsDue(SafeLastUpdateCheck(), DateTimeOffset.UtcNow, UpdateService.CheckInterval))
+                _ = CheckUpdatesAsync(manual: false);
+        };
+        _updateTimer.Start();
+
         _ = RefreshAsync();
         ShowFirstRunWizard();
+    }
+
+    private static DateTimeOffset? SafeLastUpdateCheck()
+    {
+        try { return AppSettings.LastUpdateCheck; }
+        catch (Exception ex) { Log.Write($"LastUpdateCheck: {ex.Message}"); return null; }
+    }
+
+    private async Task CheckUpdatesAsync(bool manual)
+    {
+        try
+        {
+            var outcome = await Task.Run(_updates.CheckAsync);
+            if (outcome is not var (result, version))
+            {
+                if (manual) Notify(Strings.UpdateTitle, Strings.UpdateInProgress, ToolTipIcon.Info);
+                return;
+            }
+            if (result == UpdateResult.Downloaded)
+                Notify(Strings.UpdateTitle, string.Format(Strings.UpdateMessage(result), version), ToolTipIcon.Info);
+            else if (manual)
+                Notify(Strings.UpdateTitle, Strings.UpdateMessage(result), result == UpdateResult.Error ? ToolTipIcon.Error : ToolTipIcon.Info);
+        }
+        catch (Exception ex) { Log.Write($"Update check: {ex.GetType().Name} {ex.Message}"); }
     }
 
     private void ShowFirstRunWizard()
@@ -278,6 +312,7 @@ internal sealed class TrayContext : ApplicationContext
         })
         { Checked = AppSettings.AutoStart });
 
+        _menu.Items.Add(new ToolStripMenuItem(Strings.MenuCheckUpdates, null, (_, _) => _ = CheckUpdatesAsync(manual: true)));
         _menu.Items.Add(new ToolStripMenuItem(Strings.MenuExit, null, (_, _) => ExitThread()));
 
         _ = RefreshAsync();
@@ -317,6 +352,9 @@ internal sealed class TrayContext : ApplicationContext
         Localization.Changed -= OnLanguageChanged;
         _poll.Stop();
         _debounce.Stop();
+        _updateTimer.Stop();
+        _updateTimer.Dispose();
+        _updates.ApplyOnExit();
         _audioWatcher?.Dispose();
         _batteryWatcher.Dispose();
         _tray.Visible = false;

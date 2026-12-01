@@ -58,4 +58,12 @@ internal static class Strings
     public static string SettingsOk => Get("SettingsOk");
     public static string SettingsCancel => Get("SettingsCancel");
     public static string SettingsSaveFailed => Get("SettingsSaveFailed");
+    public static string MenuCheckUpdates => Get("MenuCheckUpdates");
+    public static string UpdateInProgress => Get("UpdateInProgress");
+    public static string UpdateTitle => Get("UpdateTitle");
+    public static string UpdateUpToDate => Get("UpdateUpToDate");
+    public static string UpdateDownloaded => Get("UpdateDownloaded");
+    public static string UpdateError => Get("UpdateError");
+    public static string UpdateNotInstalled => Get("UpdateNotInstalled");
+    public static string UpdateMessage(UpdateResult result) => Get(UpdateMessages.ResourceKey(result));
 }
