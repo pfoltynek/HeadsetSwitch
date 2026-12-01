@@ -1,74 +1,80 @@
 # HeadsetSwitch
 
-Malá aplikace v oznamovací oblasti Windows (u hodin), která jedním klikem připojí nebo odpojí spárovaná Bluetooth sluchátka (AirPods, Logitech, Sony, Jabra, Bose…) a ikonou ukazuje jejich stav.
+**English** | [Čeština](README.cz.md)
 
-| Ikona | Stav |
+A small Windows tray app (next to the clock) that connects or disconnects paired Bluetooth headphones (AirPods, Logitech, Sony, Jabra, Bose…) with one click and shows their state in its icon.
+
+| Icon | State |
 |---|---|
-| sluchátka + zelená tečka | připojeno |
-| šedá sluchátka | odpojeno |
-| oranžová tečka | připojuji / odpojuji |
-| červená tečka | žádná spárovaná Bluetooth sluchátka |
+| headphones + green dot | connected |
+| grey headphones | disconnected |
+| orange dot | connecting / disconnecting |
+| red dot | no paired Bluetooth headphones |
 
-## Ovládání
+## Usage
 
-- **Levý klik**: připojit / odpojit
-- **Pravý klik**: menu se stavem, baterií, výběrem sluchátek, *Spouštět po přihlášení* a *Ukončit*
+- **Left click**: connect / disconnect
+- **Right click**: menu with state, battery, headphone selection, *Start at sign-in* and *Exit*
 
-Když je spárovaných sluchátek víc, vyberou se naposledy zvolená, jinak právě připojená, jinak první v seznamu.
+When several headphones are paired, the last selected one is used, otherwise the one currently connected, otherwise the first in the list.
 
-## Jak to funguje
+## How it works
 
-- Připojení používá stejný mechanismus jako tlačítko *Připojit* v Nastavení Windows: KS vlastnost `KSPROPERTY_ONESHOT_RECONNECT` / `DISCONNECT` na Bluetooth audio filtru (přes Core Audio `IDeviceTopology` → `IKsControl`). **Nevyžaduje admin práva.**
-- V seznamu jsou jen sluchátka a headsety (podle typu audio výstupu, který Windows hlásí jako *Headphones* / *Headset*). Bluetooth reproduktory se nezobrazují. Profily jednoho zařízení (stereo A2DP a Hands-Free) se spojí podle Bluetooth adresy.
-- Stav se sleduje přes `IMMNotificationClient` (okamžitě) a každých 30 s pro jistotu.
-- Baterie:
-  - u všech sluchátek, která ji hlásí Windows (přes Hands-Free profil, stejný údaj jako v Nastavení), se zobrazí jedno procento,
-  - u Apple sluchátek (AirPods, Beats) navíc L / P / pouzdro z BLE advertisementů (Apple proximity pairing, krok 10 %). Je to orientační údaj, zobrazí se jen u připojených sluchátek vyndaných z pouzdra.
-- Nastavení je v `HKCU\Software\HeadsetSwitch`, autostart v `HKCU\...\CurrentVersion\Run`. Log je v `%LOCALAPPDATA%\HeadsetSwitch\log.txt`.
+- Connecting uses the same mechanism as the *Connect* button in Windows Settings: the `KSPROPERTY_ONESHOT_RECONNECT` / `DISCONNECT` KS property on the Bluetooth audio filter (via Core Audio `IDeviceTopology` → `IKsControl`). **No admin rights needed.**
+- Only headphones and headsets are listed (by the audio output type Windows reports as *Headphones* / *Headset*). Bluetooth speakers are not shown. The profiles of one device (A2DP stereo and Hands-Free) are merged by Bluetooth address.
+- The state is tracked via `IMMNotificationClient` (immediately) and every 30 s as a fallback.
+- Battery:
+  - for all headphones that report it to Windows (over the Hands-Free profile, the same value as in Settings), a single percentage is shown,
+  - for Apple headphones (AirPods, Beats) also L / R / case from BLE advertisements (Apple proximity pairing, 10 % steps). It is approximate and shown only for connected headphones taken out of the case.
+- Settings are stored in `HKCU\Software\HeadsetSwitch`, autostart in `HKCU\...\CurrentVersion\Run`. The log is in `%LOCALAPPDATA%\HeadsetSwitch\log.txt`.
 
-Sluchátka musí být s počítačem **jednou spárovaná** v Nastavení → Bluetooth a zařízení. Aplikace je jen připojuje, nepáruje.
+The headphones must be **paired once** in Settings → Bluetooth & devices. The app only connects them, it does not pair.
 
-Omezení: sluchátka připojená jen přes Bluetooth LE Audio (bez klasického A2DP/Hands-Free) zatím podporovaná nejsou.
+Limitation: headphones connected only over Bluetooth LE Audio (without classic A2DP/Hands-Free) are not supported yet.
 
-## Instalace
+## Installation
 
-Potřeba je .NET 11 SDK (nebo novější). Admin práva potřeba nejsou, vše se instaluje jen pro aktuálního uživatele.
+Requires the .NET 11 SDK (or newer). No admin rights are needed, everything is installed for the current user only.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 ```
 
-Skript:
+The script:
 
-1. zkontroluje .NET SDK,
-2. ukončí běžící instanci,
-3. odstraní starou verzi pod názvem *AirPodOnOff*, pokud je nainstalovaná (vybraná sluchátka převezme),
-4. sestaví aplikaci do `%LOCALAPPDATA%\Programs\HeadsetSwitch`,
-5. zapne spouštění po přihlášení,
-6. aplikaci spustí. Ta si sama jednou připne ikonu vedle hodin, aby nebyla schovaná pod šipkou **^**.
+1. checks the .NET SDK,
+2. stops a running instance,
+3. removes the old version named *AirPodOnOff* if installed (keeping the selected headphones),
+4. builds the app into `%LOCALAPPDATA%\Programs\HeadsetSwitch`,
+5. enables start at sign-in,
+6. starts the app. It pins its icon next to the clock once, so it is not hidden under the **^** arrow.
 
-Stejným příkazem se aplikace i **aktualizuje** na aktuální zdrojáky.
+Run the same command to **update** the app to the current sources.
 
-Volby: `-NoAutoStart` (bez autostartu), `-NoStart` (jen nainstalovat), `-InstallDir <cesta>`.
+Options: `-NoAutoStart` (no autostart), `-NoStart` (install only), `-InstallDir <path>`.
 
-### Odinstalace
+### Uninstall
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\uninstall.ps1
 ```
 
-Smaže aplikaci, autostart, nastavení i log. S `-KeepSettings` ponechá nastavení a log.
+Removes the app, autostart, settings and log. With `-KeepSettings` the settings and log are kept.
 
-### Ruční sestavení
+### Manual build
 
 ```powershell
 dotnet publish src/HeadsetSwitch -c Release -o "$env:LOCALAPPDATA\Programs\HeadsetSwitch"
 ```
 
-Z příkazové řádky (např. pro zástupce nebo klávesovou zkratku): `HeadsetSwitch.exe --connect` / `--disconnect`.
+From the command line (e.g. for a shortcut or a hotkey): `HeadsetSwitch.exe --connect` / `--disconnect`.
 
-Diagnostika (vypíše audio endpointy, Bluetooth adresy, baterii a nalezená sluchátka):
+Diagnostics (lists audio endpoints, Bluetooth addresses, battery and detected headphones):
 
 ```powershell
 & "$env:LOCALAPPDATA\Programs\HeadsetSwitch\HeadsetSwitch.exe" --diag | Out-String
 ```
+
+## License
+
+[MIT](LICENSE)
