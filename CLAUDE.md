@@ -51,6 +51,7 @@ Projekt je malý (~1200 řádků), většinu práce dělej sám. Subagenty použ
 | `interop-reviewer` | sonnet | změna v `Interop/` nebo ve volání nativních API (COM, P/Invoke, KS, CfgMgr32) |
 | `log-analyst` | haiku | ladění chování u uživatele — shrne `%LOCALAPPDATA%\HeadsetSwitch\log.txt` |
 | `docs-sync` | haiku | na konci úkolu, který mění chování viditelné uživateli — sladí README.md a README.cz.md |
+| `ui-designer` | sonnet | změna vzhledu (ikona v liště a její stavy, překryvy, menu, notifikace) — před implementací navrhne vzhled, vyrenderuje náhledy a vrátí specifikaci; kód needituje |
 | `test-writer` | sonnet | jen v `/implementation`, fáze testů (red) |
 | `implementer` | sonnet | jen v `/implementation`, implementace a opravy nálezů |
 | `code-reviewer` | sonnet | jen v `/implementation`, review smyčka |

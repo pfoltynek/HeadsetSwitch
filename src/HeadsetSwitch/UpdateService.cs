@@ -7,8 +7,7 @@ namespace HeadsetSwitch;
 /// <summary>Background updates from GitHub Releases via Velopack. Never throws; failures are logged.</summary>
 internal sealed class UpdateService
 {
-    // TODO: replace with the real GitHub repository (owner/name not decided yet).
-    private const string RepoUrl = "https://github.com/OWNER/HeadsetSwitch";
+    private const string RepoUrl = "https://github.com/pfoltynek/HeadsetSwitch";
 
     public static readonly TimeSpan CheckInterval = TimeSpan.FromHours(24);
 
@@ -53,6 +52,29 @@ internal sealed class UpdateService
     {
         try { AppSettings.LastUpdateCheck = DateTimeOffset.UtcNow; }
         catch (Exception ex) { Log.Write($"LastUpdateCheck write: {ex.Message}"); }
+    }
+
+    /// <summary>Version of an update downloaded earlier and waiting for a restart, if any.</summary>
+    public string? PendingVersion()
+    {
+        try { return _manager.IsInstalled ? _manager.UpdatePendingRestart?.Version.ToString() : null; }
+        catch (Exception ex) { Log.Write($"Pending update: {ex.GetType().Name} {ex.Message}"); return null; }
+    }
+
+    /// <summary>Applies the downloaded update now and restarts the app.</summary>
+    public bool ApplyUpdatesAndRestart()
+    {
+        try
+        {
+            if (!_manager.IsInstalled || _manager.UpdatePendingRestart is not { } pending) return false;
+            _manager.ApplyUpdatesAndRestart(pending);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Apply update and restart: {ex.GetType().Name} {ex.Message}");
+            return false;
+        }
     }
 
     /// <summary>Installs a downloaded update after this process exits.</summary>

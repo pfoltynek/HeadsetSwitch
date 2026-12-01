@@ -20,7 +20,7 @@ public sealed class AppSession : IDisposable
 
     private AppSession(Process process) => _process = process;
 
-    public static AppSession Start(string? theme = null, string language = "en")
+    public static AppSession Start(string? theme = null, string language = "en", string? updateVersion = null)
     {
         StopLeftovers();
         ResetSettings();
@@ -34,6 +34,7 @@ public sealed class AppSession : IDisposable
         info.ArgumentList.Add(Marker); // lets StopLeftovers recognize test instances by command line
         info.Environment["HEADSETSWITCH_TEST_MODE"] = "1";
         if (theme is not null) info.Environment["HEADSETSWITCH_TEST_THEME"] = theme;
+        if (updateVersion is not null) info.Environment["HEADSETSWITCH_TEST_UPDATE"] = updateVersion;
         var process = Process.Start(info) ?? throw new InvalidOperationException("App did not start.");
         return new AppSession(process);
     }

@@ -50,6 +50,9 @@ internal static class Strings
     public static string FirstRunChooseHint => Get("FirstRunChooseHint");
     public static string FirstRunPairHint => Get("FirstRunPairHint");
     public static string MenuCheckUpdates => Get("MenuCheckUpdates");
+    public static string MenuUpdateRestart => Get("MenuUpdateRestart");
+    public static string TrayUpdateReady => Get("TrayUpdateReady");
+    public static string UpdateApplyFailed => Get("UpdateApplyFailed");
     public static string UpdateInProgress => Get("UpdateInProgress");
     public static string UpdateTitle => Get("UpdateTitle");
     public static string UpdateUpToDate => Get("UpdateUpToDate");

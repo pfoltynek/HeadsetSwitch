@@ -89,6 +89,22 @@ public class MenuTests
         else Assert.True(luminance > 200, $"expected light background, got {color}");
     }
 
+    [Fact]
+    public void Menu_PendingUpdate_FirstItemOffersUpdate()
+    {
+        using var app = AppSession.Start(updateVersion: "9.9.9");
+        var menu = app.OpenMenu();
+        Assert.Contains("9.9.9", app.Items(menu).First().Name);
+    }
+
+    [Fact]
+    public void Menu_NoPendingUpdate_NoUpdateItem()
+    {
+        using var app = AppSession.Start();
+        var menu = app.OpenMenu();
+        Assert.DoesNotContain(AppSession.Names(app.Items(menu)), n => n.Contains("9.9.9"));
+    }
+
     private static Color Capture(Point p)
     {
         using var bmp = new Bitmap(1, 1, PixelFormat.Format32bppArgb);

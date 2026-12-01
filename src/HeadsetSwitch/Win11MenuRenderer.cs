@@ -67,8 +67,27 @@ internal sealed class Win11MenuRenderer : ToolStripProfessionalRenderer
     protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
     {
         var color = e.Item.Enabled ? _palette.Text : _palette.DisabledText;
+        if (e.Item is UpdateMenuItem)
+        {
+            TextRenderer.DrawText(e.Graphics, e.Text, SemiboldFont(e.TextFont!), e.TextRectangle, color, e.TextFormat);
+            return;
+        }
         TextRenderer.DrawText(e.Graphics, e.Text, e.TextFont, e.TextRectangle, color, e.TextFormat);
     }
+
+    private Font? _semibold;
+
+    private Font SemiboldFont(Font like)
+    {
+        if (_semibold is null || _semibold.Size != like.Size)
+        {
+            _semibold?.Dispose();
+            _semibold = new Font("Segoe UI Semibold", like.Size, like.Style, like.Unit);
+        }
+        return _semibold;
+    }
+
+    public void Dispose() => _semibold?.Dispose();
 
     protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e)
     {
@@ -95,3 +114,6 @@ internal sealed class Win11MenuRenderer : ToolStripProfessionalRenderer
         e.Graphics.DrawLine(pen, inset, y, e.Item.Width - inset, y);
     }
 }
+
+/// <summary>"Update and restart" entry; the renderer draws it in semibold text.</summary>
+internal sealed class UpdateMenuItem(string text, EventHandler onClick) : ToolStripMenuItem(text, null, onClick);

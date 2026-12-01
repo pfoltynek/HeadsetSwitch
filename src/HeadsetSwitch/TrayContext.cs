@@ -18,7 +18,8 @@ internal sealed class TrayContext : ApplicationContext
     private readonly System.Windows.Forms.Timer _debounce = new() { Interval = 400 };
     private readonly AudioDeviceWatcher? _audioWatcher;
     private readonly AppleBatteryWatcher _batteryWatcher = new();
-    private Dictionary<TrayState, Icon> _icons;
+    private Dictionary<(TrayState, bool), Icon> _icons;
+    private string? _pendingUpdate = TestMode.Current.SimulatedUpdateVersion;
     private readonly FakeDeviceSource? _fakeDevices = TestMode.Current.Enabled ? new() : null;
     private readonly Win11MenuRenderer _renderer = new(ThemeDetector.Apps());
     private readonly Font _menuFont = new("Segoe UI", 9f);
@@ -45,10 +46,11 @@ internal sealed class TrayContext : ApplicationContext
         // Creating _menu (a Control) installed the WinForms synchronization context.
         _ui = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext();
         _icons = CreateIcons();
+        _pendingUpdate ??= _updates?.PendingVersion();
 
         _tray = new NotifyIcon
         {
-            Icon = _icons[TrayState.Disconnected],
+            Icon = _icons[(TrayState.Disconnected, _pendingUpdate is not null)],
             Text = "HeadsetSwitch",
             ContextMenuStrip = _menu,
             Visible = true,
@@ -119,11 +121,29 @@ internal sealed class TrayContext : ApplicationContext
                 return;
             }
             if (result == UpdateResult.Downloaded)
+            {
+                _pendingUpdate = version;
+                UpdateTray();
                 Notify(Strings.UpdateTitle, string.Format(Strings.UpdateMessage(result), version), ToolTipIcon.Info);
+            }
             else if (manual)
                 Notify(Strings.UpdateTitle, Strings.UpdateMessage(result), result == UpdateResult.Error ? ToolTipIcon.Error : ToolTipIcon.Info);
         }
         catch (Exception ex) { Log.Write($"Update check: {ex.GetType().Name} {ex.Message}"); }
+    }
+
+    private void ApplyUpdateAndRestart()
+    {
+        Log.Write($"Update to {_pendingUpdate} and restart requested.");
+        if (TestMode.Current.Enabled) return;
+        if (_updates is null) return;
+        // The process is about to be replaced; hide the icon first so no ghost icon stays in the tray.
+        _tray.Visible = false;
+        if (_updates.ApplyUpdatesAndRestart()) return;
+        _tray.Visible = true;
+        _pendingUpdate = null;
+        UpdateTray();
+        Notify(Strings.UpdateTitle, Strings.UpdateApplyFailed, ToolTipIcon.Error);
     }
 
     private void ShowFirstRunHint()
@@ -288,11 +308,11 @@ internal sealed class TrayContext : ApplicationContext
 
     private void UpdateTray()
     {
-        _tray.Icon = _icons[CurrentState()];
+        _tray.Icon = _icons[(CurrentState(), _pendingUpdate is not null)];
 
         var text = $"{_current?.Name ?? "HeadsetSwitch"} – {StatusText()}";
         if (BatteryText() is { } battery) text += $"\n{battery}";
-        _tray.Text = text.Length <= 127 ? text : text[..127];
+        _tray.Text = TrayTooltip.Compose(text, _pendingUpdate is { } v ? string.Format(Strings.TrayUpdateReady, v) : null);
     }
 
     private void BuildMenu()
@@ -300,6 +320,11 @@ internal sealed class TrayContext : ApplicationContext
         foreach (ToolStripItem item in _menu.Items.Cast<ToolStripItem>().ToList()) item.Dispose();
         _menu.Items.Clear();
 
+        if (_pendingUpdate is { } update)
+        {
+            _menu.Items.Add(new UpdateMenuItem(string.Format(Strings.MenuUpdateRestart, update), (_, _) => ApplyUpdateAndRestart()));
+            _menu.Items.Add(new ToolStripSeparator());
+        }
         _menu.Items.Add(new ToolStripMenuItem($"{_current?.Name ?? "HeadsetSwitch"} – {StatusText()}") { Enabled = false });
         if (BatteryText() is { } battery)
             _menu.Items.Add(new ToolStripMenuItem(battery) { Enabled = false });
@@ -422,8 +447,8 @@ internal sealed class TrayContext : ApplicationContext
         _tray.ShowBalloonTip(5000, title, text, icon);
     }
 
-    private Dictionary<TrayState, Icon> CreateIcons() =>
-        TrayIcons.CreateAll(SystemInformation.SmallIconSize.Width, TrayIcons.TaskbarIsLight());
+    private static Dictionary<(TrayState, bool), Icon> CreateIcons() =>
+        TrayIcons.CreateAll(SystemInformation.SmallIconSize.Width, ThemeDetector.System());
 
     private void OnUserPreferenceChanged(object sender, UserPreferenceChangedEventArgs e)
     {
@@ -458,6 +483,7 @@ internal sealed class TrayContext : ApplicationContext
         _tray.Dispose();
         _menu.Dispose();
         _menuFont.Dispose();
+        _renderer.Dispose();
         foreach (var icon in _icons.Values) icon.Dispose();
         base.ExitThreadCore();
     }

@@ -41,6 +41,9 @@
   <data name="FirstRunChooseHint" xml:space="preserve"><value>Choisissez votre casque dans le menu de l’icône HeadsetSwitch de la zone de notification (Appareils).</value></data>
   <data name="FirstRunPairHint" xml:space="preserve"><value>Aucun casque associé trouvé. Cliquez ici pour ouvrir les paramètres Bluetooth.</value></data>
   <data name="MenuCheckUpdates" xml:space="preserve"><value>Rechercher des mises à jour</value></data>
+  <data name="MenuUpdateRestart" xml:space="preserve"><value>Mettre à jour vers la version {0} et redémarrer</value></data>
+  <data name="TrayUpdateReady" xml:space="preserve"><value>Mise à jour {0} prête</value></data>
+  <data name="UpdateApplyFailed" xml:space="preserve"><value>Impossible d'appliquer la mise à jour. Elle sera installée à la fermeture de l'application.</value></data>
   <data name="UpdateTitle" xml:space="preserve"><value>Mise à jour de HeadsetSwitch</value></data>
   <data name="UpdateUpToDate" xml:space="preserve"><value>Vous utilisez la dernière version.</value></data>
   <data name="UpdateDownloaded" xml:space="preserve"><value>La version {0} a été téléchargée et sera installée à la fermeture ou au redémarrage de HeadsetSwitch.</value></data>

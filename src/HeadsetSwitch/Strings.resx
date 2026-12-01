@@ -41,6 +41,9 @@
   <data name="FirstRunChooseHint" xml:space="preserve"><value>Choose your headphones from the HeadsetSwitch tray icon menu (Devices).</value></data>
   <data name="FirstRunPairHint" xml:space="preserve"><value>No paired headphones found. Click here to open Bluetooth settings.</value></data>
   <data name="MenuCheckUpdates" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="MenuUpdateRestart" xml:space="preserve"><value>Update to version {0} and restart</value></data>
+  <data name="TrayUpdateReady" xml:space="preserve"><value>Update {0} ready</value></data>
+  <data name="UpdateApplyFailed" xml:space="preserve"><value>Could not apply the update. It will be installed when you exit the app.</value></data>
   <data name="UpdateTitle" xml:space="preserve"><value>HeadsetSwitch update</value></data>
   <data name="UpdateUpToDate" xml:space="preserve"><value>You are running the latest version.</value></data>
   <data name="UpdateDownloaded" xml:space="preserve"><value>Version {0} has been downloaded and will be installed when HeadsetSwitch exits or restarts.</value></data>

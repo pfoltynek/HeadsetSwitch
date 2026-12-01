@@ -41,6 +41,9 @@
   <data name="FirstRunChooseHint" xml:space="preserve"><value>Scegli le cuffie dal menu dell’icona di HeadsetSwitch nell’area di notifica (Dispositivi).</value></data>
   <data name="FirstRunPairHint" xml:space="preserve"><value>Nessuna cuffia associata trovata. Fai clic qui per aprire le impostazioni Bluetooth.</value></data>
   <data name="MenuCheckUpdates" xml:space="preserve"><value>Verifica aggiornamenti</value></data>
+  <data name="MenuUpdateRestart" xml:space="preserve"><value>Aggiorna alla versione {0} e riavvia</value></data>
+  <data name="TrayUpdateReady" xml:space="preserve"><value>Aggiornamento {0} pronto</value></data>
+  <data name="UpdateApplyFailed" xml:space="preserve"><value>Impossibile applicare l'aggiornamento. Sarà installato alla chiusura dell'app.</value></data>
   <data name="UpdateTitle" xml:space="preserve"><value>Aggiornamento di HeadsetSwitch</value></data>
   <data name="UpdateUpToDate" xml:space="preserve"><value>Stai usando l’ultima versione.</value></data>
   <data name="UpdateDownloaded" xml:space="preserve"><value>La versione {0} è stata scaricata e verrà installata alla chiusura o al riavvio di HeadsetSwitch.</value></data>

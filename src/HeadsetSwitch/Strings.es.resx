@@ -41,6 +41,9 @@
   <data name="FirstRunChooseHint" xml:space="preserve"><value>Elige tus auriculares en el menú del icono de HeadsetSwitch en el área de notificaciones (Dispositivos).</value></data>
   <data name="FirstRunPairHint" xml:space="preserve"><value>No se encontraron auriculares emparejados. Haz clic aquí para abrir la configuración de Bluetooth.</value></data>
   <data name="MenuCheckUpdates" xml:space="preserve"><value>Buscar actualizaciones</value></data>
+  <data name="MenuUpdateRestart" xml:space="preserve"><value>Actualizar a la versión {0} y reiniciar</value></data>
+  <data name="TrayUpdateReady" xml:space="preserve"><value>Actualización {0} lista</value></data>
+  <data name="UpdateApplyFailed" xml:space="preserve"><value>No se pudo aplicar la actualización. Se instalará al cerrar la aplicación.</value></data>
   <data name="UpdateTitle" xml:space="preserve"><value>Actualización de HeadsetSwitch</value></data>
   <data name="UpdateUpToDate" xml:space="preserve"><value>Estás usando la versión más reciente.</value></data>
   <data name="UpdateDownloaded" xml:space="preserve"><value>La versión {0} se ha descargado y se instalará al cerrar o reiniciar HeadsetSwitch.</value></data>

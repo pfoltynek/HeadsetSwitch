@@ -88,7 +88,7 @@ internal static class Diagnostics
         foreach (var light in new[] { false, true })
         foreach (var state in Enum.GetValues<TrayState>())
         {
-            using var bmp = TrayIcons.Render(state, 64, light);
+            using var bmp = TrayIcons.Render(state, light ? AppTheme.Light : AppTheme.Dark, 64);
             bmp.Save(Path.Combine(directory, $"{state}-{(light ? "light" : "dark")}.png"));
         }
         WriteAppIcon(Path.Combine(directory, "app.ico"));
@@ -100,7 +100,7 @@ internal static class Diagnostics
         int[] sizes = [16, 24, 32, 48, 64, 256];
         var images = sizes.Select(size =>
         {
-            using var bmp = TrayIcons.Render(TrayState.Connected, size, lightTaskbar: false);
+            using var bmp = TrayIcons.Render(TrayState.Connected, AppTheme.Dark, size);
             using var ms = new MemoryStream();
             bmp.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
             return ms.ToArray();

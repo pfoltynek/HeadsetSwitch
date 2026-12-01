@@ -52,4 +52,21 @@ public class TestModeTests
         Assert.Equal(@"Local\HeadsetSwitch.SingleInstance", prod);
         Assert.NotEqual(prod, Of(("HEADSETSWITCH_TEST_MODE", "1")).MutexName);
     }
+
+    [Fact]
+    public void SimulatedUpdateVersion_TestModeAndValue_Parsed()
+        => Assert.Equal("9.9.9", Of(("HEADSETSWITCH_TEST_MODE", "1"), ("HEADSETSWITCH_TEST_UPDATE", "9.9.9")).SimulatedUpdateVersion);
+
+    [Theory]
+    [InlineData("")] [InlineData("   ")]
+    public void SimulatedUpdateVersion_EmptyOrBlank_Null(string v)
+        => Assert.Null(Of(("HEADSETSWITCH_TEST_MODE", "1"), ("HEADSETSWITCH_TEST_UPDATE", v)).SimulatedUpdateVersion);
+
+    [Fact]
+    public void SimulatedUpdateVersion_WithoutTestMode_Null()
+        => Assert.Null(Of(("HEADSETSWITCH_TEST_UPDATE", "9.9.9")).SimulatedUpdateVersion);
+
+    [Fact]
+    public void SimulatedUpdateVersion_NotSet_Null()
+        => Assert.Null(Of(("HEADSETSWITCH_TEST_MODE", "1")).SimulatedUpdateVersion);
 }

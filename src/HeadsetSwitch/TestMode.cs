@@ -19,6 +19,8 @@ internal sealed class TestMode
 
     public bool Enabled { get; private init; }
     public AppTheme? ThemeOverride { get; private init; }
+    /// <summary>Version of a fake pending update, so the badge, menu item and tooltip can be tested without a release.</summary>
+    public string? SimulatedUpdateVersion { get; private init; }
     public string SettingsKey => Enabled ? TestModeNames.SettingsKey : @"Software\HeadsetSwitch";
     public string MutexName => Enabled ? TestModeNames.Mutex : @"Local\HeadsetSwitch.SingleInstance";
 
@@ -31,7 +33,8 @@ internal sealed class TestMode
             "light" => AppTheme.Light,
             _ => null,
         };
-        return new TestMode { Enabled = true, ThemeOverride = theme };
+        var update = Get(env, "HEADSETSWITCH_TEST_UPDATE")?.Trim();
+        return new TestMode { Enabled = true, ThemeOverride = theme, SimulatedUpdateVersion = string.IsNullOrEmpty(update) ? null : update.Length <= 32 ? update : update[..32] };
     }
 
     private static string? Get(IDictionary? env, string name) => env is not null && env.Contains(name) ? env[name] as string : null;

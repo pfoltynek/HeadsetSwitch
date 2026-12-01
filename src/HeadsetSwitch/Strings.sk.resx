@@ -41,6 +41,9 @@
   <data name="FirstRunChooseHint" xml:space="preserve"><value>Vyberte slúchadlá v ponuke ikony HeadsetSwitch v oblasti oznámení (Zariadenia).</value></data>
   <data name="FirstRunPairHint" xml:space="preserve"><value>Nenašli sa žiadne spárované slúchadlá. Kliknutím otvoríte nastavenia Bluetooth.</value></data>
   <data name="MenuCheckUpdates" xml:space="preserve"><value>Skontrolovať aktualizácie</value></data>
+  <data name="MenuUpdateRestart" xml:space="preserve"><value>Aktualizovať na verziu {0} a reštartovať</value></data>
+  <data name="TrayUpdateReady" xml:space="preserve"><value>Aktualizácia {0} pripravená</value></data>
+  <data name="UpdateApplyFailed" xml:space="preserve"><value>Aktualizáciu sa nepodarilo použiť. Nainštaluje sa pri ukončení aplikácie.</value></data>
   <data name="UpdateTitle" xml:space="preserve"><value>Aktualizácia HeadsetSwitch</value></data>
   <data name="UpdateUpToDate" xml:space="preserve"><value>Používate najnovšiu verziu.</value></data>
   <data name="UpdateDownloaded" xml:space="preserve"><value>Verzia {0} bola stiahnutá a nainštaluje sa pri ukončení alebo reštarte HeadsetSwitch.</value></data>

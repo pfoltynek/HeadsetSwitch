@@ -41,6 +41,9 @@
   <data name="FirstRunChooseHint" xml:space="preserve"><value>Wählen Sie Ihre Kopfhörer im Menü des HeadsetSwitch-Symbols im Infobereich aus (Geräte).</value></data>
   <data name="FirstRunPairHint" xml:space="preserve"><value>Keine gekoppelten Kopfhörer gefunden. Klicken Sie hier, um die Bluetooth-Einstellungen zu öffnen.</value></data>
   <data name="MenuCheckUpdates" xml:space="preserve"><value>Nach Updates suchen</value></data>
+  <data name="MenuUpdateRestart" xml:space="preserve"><value>Auf Version {0} aktualisieren und neu starten</value></data>
+  <data name="TrayUpdateReady" xml:space="preserve"><value>Update {0} bereit</value></data>
+  <data name="UpdateApplyFailed" xml:space="preserve"><value>Das Update konnte nicht angewendet werden. Es wird beim Beenden der App installiert.</value></data>
   <data name="UpdateTitle" xml:space="preserve"><value>HeadsetSwitch-Update</value></data>
   <data name="UpdateUpToDate" xml:space="preserve"><value>Sie verwenden die neueste Version.</value></data>
   <data name="UpdateDownloaded" xml:space="preserve"><value>Version {0} wurde heruntergeladen und wird installiert, sobald HeadsetSwitch beendet oder neu gestartet wird.</value></data>
