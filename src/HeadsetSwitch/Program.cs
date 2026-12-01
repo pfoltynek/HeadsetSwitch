@@ -5,6 +5,7 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
+        InstallHooks.Run(); // Velopack hooks: must be first, they may exit the process
         Localization.Apply();
 
         switch (args)
