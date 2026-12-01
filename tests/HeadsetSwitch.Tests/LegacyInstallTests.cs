@@ -54,12 +54,14 @@ public class LegacyInstallTests
     [Theory]
     [InlineData(true, Q + Dir + @"\HeadsetSwitch.exe" + Q, true)]
     [InlineData(true, null, false)]
-    [InlineData(true, Q + NewExe + Q, false)]
+    [InlineData(true, Q + NewExe + Q, true)]
     [InlineData(true, "", false)]
     [InlineData(false, null, true)]
-    [InlineData(false, Q + NewExe + Q, false)]
+    [InlineData(false, Q + NewExe + Q, true)]
     [InlineData(false, Q + Dir + @"\HeadsetSwitch.exe" + Q, true)]
-    [InlineData(false, "", false)]
+    [InlineData(false, "", true)]
+    [InlineData(false, Q + @"D:\Dev\Build\HeadsetSwitch.exe" + Q, true)]
+    [InlineData(true, Q + @"D:\Dev\Build\HeadsetSwitch.exe" + Q, true)]
     public void ShouldEnableAutoStartOnInstall_State_Decides(bool legacyExists, string? runValue, bool expected)
         => Assert.Equal(expected, LegacyInstall.ShouldEnableAutoStartOnInstall(legacyExists, runValue, Dir));
 }
