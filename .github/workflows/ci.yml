@@ -20,8 +20,20 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 11.0.x
-      - run: dotnet restore
-      - run: dotnet build --no-restore -c Release
+      - run: dotnet restore HeadsetSwitch.slnx
+      - run: dotnet build HeadsetSwitch.slnx --no-restore -c Release
       - run: dotnet test tests/HeadsetSwitch.Tests -c Release --no-restore
       # Catches ARM64-only breakage (the tests themselves run on x64).
       - run: dotnet publish src/HeadsetSwitch -p:PublishProfile=win-arm64 -nologo
+
+  # UI Automation needs an interactive desktop, which hosted runners may not provide.
+  e2e:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet test tests/HeadsetSwitch.E2ETests -nologo -v q

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using HeadsetSwitch.Interop;
 using Microsoft.Win32;
 
 namespace HeadsetSwitch;
@@ -18,6 +19,12 @@ internal sealed class TrayContext : ApplicationContext
     private readonly AudioDeviceWatcher? _audioWatcher;
     private readonly AppleBatteryWatcher _batteryWatcher = new();
     private Dictionary<TrayState, Icon> _icons;
+    private readonly FakeDeviceSource? _fakeDevices = TestMode.Current.Enabled ? new() : null;
+    private readonly Win11MenuRenderer _renderer = new(ThemeDetector.Apps());
+    private readonly Font _menuFont = new("Segoe UI", 9f);
+    private AppTheme _menuTheme = ThemeDetector.Apps();
+    private RegisteredWaitHandle? _showMenuWait;
+    private EventWaitHandle? _showMenuEvent;
 
     private List<BtAudioDevice> _devices = [];
     private BtAudioDevice? _current;
@@ -26,10 +33,11 @@ internal sealed class TrayContext : ApplicationContext
     private DateTime _pendingSince;
     private bool _refreshRunning;
     private bool _refreshQueued;
+    private readonly TaskCompletionSource _firstRefresh = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private bool _trayPinned;
     private bool _balloonOpensBluetooth;
     private bool _firstRunHintPending = true;
-    private readonly UpdateService _updates = new();
+    private readonly UpdateService? _updates = TestMode.Current.Enabled ? null : new(); // Velopack needs its hooks, which test mode skips
     private readonly System.Windows.Forms.Timer _updateTimer = new() { Interval = 60_000 };
 
     public TrayContext()
@@ -49,14 +57,19 @@ internal sealed class TrayContext : ApplicationContext
         {
             if (e.Button == MouseButtons.Left) _ = SetConnectionAsync(null);
         };
+        _menu.Font = _menuFont;
+        ToolStripManager.Renderer = _renderer; // root menu and all submenus
         _menu.Opening += (_, _) => BuildMenu();
+        _menu.Opened += OnDropDownOpened;
+        _menu.HandleCreated += OnDropDownOpened;
+        ListenForTestShowMenu();
 
         _poll.Tick += (_, _) => { PinTrayIcon(); _ = RefreshAsync(); };
         _debounce.Tick += (_, _) => { _debounce.Stop(); _ = RefreshAsync(); };
         _poll.Start();
         Localization.Changed += OnLanguageChanged;
 
-        try
+        if (_fakeDevices is null) try
         {
             _audioWatcher = new AudioDeviceWatcher();
             _audioWatcher.Changed += () => _ui.Post(_ => { _debounce.Stop(); _debounce.Start(); }, null);
@@ -77,7 +90,7 @@ internal sealed class TrayContext : ApplicationContext
             if (UpdateSchedule.IsDue(SafeLastUpdateCheck(), DateTimeOffset.UtcNow, UpdateService.CheckInterval))
                 _ = CheckUpdatesAsync(manual: false);
         };
-        _updateTimer.Start();
+        if (!TestMode.Current.Enabled) _updateTimer.Start();
 
         _tray.BalloonTipClicked += (_, _) =>
         {
@@ -96,6 +109,7 @@ internal sealed class TrayContext : ApplicationContext
 
     private async Task CheckUpdatesAsync(bool manual)
     {
+        if (_updates is null) return;
         try
         {
             var outcome = await Task.Run(_updates.CheckAsync);
@@ -150,7 +164,7 @@ internal sealed class TrayContext : ApplicationContext
                 var enumerated = true;
                 try
                 {
-                    _devices = await Task.Run(BluetoothAudio.GetDevices);
+                    _devices = await Task.Run(() => _fakeDevices?.GetDevices() ?? BluetoothAudio.GetDevices());
                 }
                 catch (Exception ex)
                 {
@@ -168,6 +182,7 @@ internal sealed class TrayContext : ApplicationContext
         finally
         {
             _refreshRunning = false;
+            _firstRefresh.TrySetResult();
         }
     }
 
@@ -201,7 +216,7 @@ internal sealed class TrayContext : ApplicationContext
         _poll.Interval = BusyPollMs;
         UpdateTray();
 
-        var accepted = await Task.Run(() => BluetoothAudio.Send(device, connect));
+        var accepted = await Task.Run(() => _fakeDevices?.Send(device, connect) ?? BluetoothAudio.Send(device, connect));
         if (accepted == 0)
         {
             EndPending();
@@ -328,7 +343,47 @@ internal sealed class TrayContext : ApplicationContext
         _menu.Items.Add(new ToolStripMenuItem(Strings.MenuCheckUpdates, null, (_, _) => _ = CheckUpdatesAsync(manual: true)));
         _menu.Items.Add(new ToolStripMenuItem(Strings.MenuExit, null, (_, _) => ExitThread()));
 
+        StyleMenu();
         _ = RefreshAsync();
+    }
+
+    private void StyleMenu()
+    {
+        _menu.ShowImageMargin = false;
+        _menu.ShowCheckMargin = true;
+        Win11MenuRenderer.StyleItems(_menu.Items, _menu.DeviceDpi, _menuFont);
+        foreach (var item in _menu.Items.OfType<ToolStripMenuItem>())
+        {
+            item.DropDown.Opened += OnDropDownOpened;
+            item.DropDown.HandleCreated += OnDropDownOpened;
+        }
+    }
+
+    // Dark/rounded window chrome is a per-window attribute: set when the handle is created (before the popup is
+    // visible) and again on Opened in case the theme changed since.
+    private void OnDropDownOpened(object? sender, EventArgs e)
+    {
+        if (sender is ToolStripDropDown { IsHandleCreated: true } dropDown)
+            Dwm.StyleWindow(dropDown.Handle, _menuTheme == AppTheme.Dark);
+    }
+
+    /// <summary>Test mode only: lets the E2E tests open the menu without clicking the notification area.</summary>
+    private void ListenForTestShowMenu()
+    {
+        if (!TestMode.Current.Enabled) return;
+        _showMenuEvent = new EventWaitHandle(false, EventResetMode.AutoReset, TestMode.ShowMenuEventName);
+        _showMenuWait = ThreadPool.RegisterWaitForSingleObject(_showMenuEvent,
+            (_, _) => _ui.Post(async _ => await ShowMenuForTest(), null), null, Timeout.Infinite, executeOnlyOnce: false);
+    }
+
+    // Waits for the first device refresh: a menu shown before it has no devices and is not rebuilt while open.
+    private async Task ShowMenuForTest()
+    {
+        await _firstRefresh.Task;
+        var area = Screen.PrimaryScreen?.WorkingArea ?? new Rectangle(0, 0, 800, 600);
+        BuildMenu(); // an empty dropdown does not show
+        _menu.Show(new Point(area.Right - 20, area.Bottom - 20));
+        User32.SetForegroundWindow(_menu.Handle);
     }
 
     private static ToolStripMenuItem BuildLanguageMenu()
@@ -376,6 +431,9 @@ internal sealed class TrayContext : ApplicationContext
             return;
         _ui.Post(_ =>
         {
+            _menuTheme = ThemeDetector.Apps();
+            _renderer.SetTheme(_menuTheme);
+            _menu.Invalidate();
             var old = _icons;
             _icons = CreateIcons();
             UpdateTray();
@@ -391,12 +449,15 @@ internal sealed class TrayContext : ApplicationContext
         _debounce.Stop();
         _updateTimer.Stop();
         _updateTimer.Dispose();
-        _updates.ApplyOnExit();
+        _updates?.ApplyOnExit();
+        _showMenuWait?.Unregister(null);
+        _showMenuEvent?.Dispose();
         _audioWatcher?.Dispose();
         _batteryWatcher.Dispose();
         _tray.Visible = false;
         _tray.Dispose();
         _menu.Dispose();
+        _menuFont.Dispose();
         foreach (var icon in _icons.Values) icon.Dispose();
         base.ExitThreadCore();
     }

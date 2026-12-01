@@ -5,7 +5,7 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
-        InstallHooks.Run(); // Velopack hooks: must be first, they may exit the process
+        if (!TestMode.Current.Enabled) InstallHooks.Run(); // Velopack hooks: must be first, they may exit the process
         Localization.Apply();
 
         switch (args)
@@ -21,7 +21,7 @@ internal static class Program
                 return 0;
         }
 
-        using var mutex = new Mutex(true, @"Local\HeadsetSwitch.SingleInstance", out var isFirstInstance);
+        using var mutex = new Mutex(true, TestMode.Current.MutexName, out var isFirstInstance);
         if (!isFirstInstance) return 0;
 
         ApplicationConfiguration.Initialize();

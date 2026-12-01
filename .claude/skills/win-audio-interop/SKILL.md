@@ -51,6 +51,13 @@ Data without the company id: length 27, `d[0]=0x07` (type), `d[1]=0x19` (length)
 - nibble 0–10 → ×10 %, 15 = unknown
 - with several AirPods nearby the strongest signal wins (15 s window, 10 dB hysteresis)
 
+## DWM window styling (Interop/Dwm.cs, tray menu)
+
+`DwmSetWindowAttribute(HWND, DWORD attr, ref int value, sizeof(int))` from `dwmapi.dll`, returns HRESULT; needs a created handle (apply on `HandleCreated` and again on `Opened`).
+- `DWMWA_USE_IMMERSIVE_DARK_MODE` = 20 (19 on Windows 10 1809–1903, not supported by the app: minimum 10.0.19041).
+- `DWMWA_WINDOW_CORNER_PREFERENCE` = 33: `DWMWCP_DEFAULT`=0, `DONOTROUND`=1, `ROUND`=2, `ROUNDSMALL`=3. Windows 11 only; Windows 10 returns `E_INVALIDARG`, ignore it.
+- Theme source: `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` `AppsUseLightTheme` (apps/menu), `SystemUsesLightTheme` (taskbar/tray icon); DWORD 0 = dark.
+
 ## Pitfalls
 
 - COM interfaces in `Interop/CoreAudio.cs` must declare **all methods in vtable order**, even the unused ones. A missing method shifts calls onto another method and the result is a crash or a meaningless HRESULT.

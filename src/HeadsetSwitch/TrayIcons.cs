@@ -2,7 +2,6 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Drawing.Text;
 using HeadsetSwitch.Interop;
-using Microsoft.Win32;
 
 namespace HeadsetSwitch;
 
@@ -15,8 +14,7 @@ internal static class TrayIcons
 
     public static bool TaskbarIsLight()
     {
-        using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
-        return key?.GetValue("SystemUsesLightTheme") is int v && v != 0;
+        return ThemeDetector.System() == AppTheme.Light;
     }
 
     public static Dictionary<TrayState, Icon> CreateAll(int size, bool lightTaskbar) =>

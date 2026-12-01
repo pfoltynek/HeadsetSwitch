@@ -18,6 +18,8 @@ A small Windows tray app (next to the clock) that connects or disconnects paired
 
 When several headphones are paired, the last selected one is used, otherwise the one currently connected, otherwise the first in the list.
 
+The menu and tray icon follow the Windows light / dark theme and switch when it changes. Message boxes (e.g. update errors) stay in the system style.
+
 The *Language* submenu offers *Automatic* (the Windows language if the app supports it, otherwise English), English, Čeština, Slovenčina, Deutsch, Polski, Français, Español and Italiano.
 
 ## How it works

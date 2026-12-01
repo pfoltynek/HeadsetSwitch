@@ -5,7 +5,7 @@ namespace HeadsetSwitch;
 /// <summary>Per-user settings in HKCU (no admin rights needed).</summary>
 internal static class AppSettings
 {
-    private const string SettingsKey = @"Software\HeadsetSwitch";
+    private static string SettingsKey => TestMode.Current.SettingsKey;
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string RunValue = "HeadsetSwitch";
 
@@ -68,15 +68,20 @@ internal static class AppSettings
         }
     }
 
+    // Test mode must not touch the real Run key.
+    private static bool _testAutoStart;
+
     public static bool AutoStart
     {
         get
         {
+            if (TestMode.Current.Enabled) return _testAutoStart;
             using var key = Registry.CurrentUser.OpenSubKey(RunKey);
             return key?.GetValue(RunValue) is string;
         }
         set
         {
+            if (TestMode.Current.Enabled) { _testAutoStart = value; return; }
             using var key = Registry.CurrentUser.CreateSubKey(RunKey);
             if (!value) key.DeleteValue(RunValue, false);
             else if (Environment.ProcessPath is { } exe) key.SetValue(RunValue, SettingsViewModel.BuildRunCommand(exe));
@@ -88,6 +93,7 @@ internal static class AppSettings
     {
         get
         {
+            if (TestMode.Current.Enabled) return null;
             using var key = Registry.CurrentUser.OpenSubKey(RunKey);
             return key?.GetValue(RunValue) as string;
         }
@@ -105,7 +111,7 @@ internal static class AppSettings
     /// <returns>true when our entry was found and is settled.</returns>
     public static bool TryPinTrayIconOnce()
     {
-        if (Environment.ProcessPath is not { } exe) return true;
+        if (TestMode.Current.Enabled || Environment.ProcessPath is not { } exe) return true;
 
         using var root = Registry.CurrentUser.OpenSubKey(@"Control Panel\NotifyIconSettings");
         if (root is null) return false;

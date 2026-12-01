@@ -18,6 +18,8 @@ Malá aplikace v oznamovací oblasti Windows (u hodin), která jedním klikem p�
 
 Když je spárovaných sluchátek víc, vyberou se naposledy zvolená, jinak právě připojená, jinak první v seznamu.
 
+Menu i ikona sledují světlý / tmavý motiv Windows a přepnou se při jeho změně. Systémová okna se zprávami (např. chyby aktualizace) zůstávají ve stylu systému.
+
 V podmenu *Jazyk* je *Automaticky* (jazyk Windows, pokud ho aplikace podporuje, jinak angličtina), English, Čeština, Slovenčina, Deutsch, Polski, Français, Español a Italiano.
 
 ## Jak to funguje

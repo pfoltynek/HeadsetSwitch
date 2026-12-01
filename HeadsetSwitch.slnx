@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/HeadsetSwitch/HeadsetSwitch.csproj" />
+  <Project Path="tests/HeadsetSwitch.Tests/HeadsetSwitch.Tests.csproj" />
+  <Project Path="tests/HeadsetSwitch.E2ETests/HeadsetSwitch.E2ETests.csproj" />
+</Solution>

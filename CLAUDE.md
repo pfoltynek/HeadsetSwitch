@@ -74,4 +74,6 @@ Pravidla pro šetření tokenů:
 
 - xUnit projekt `tests/HeadsetSwitch.Tests` (`InternalsVisibleTo` v `HeadsetSwitch.csproj`).
 - Spuštění: `dotnet test tests/HeadsetSwitch.Tests -nologo -v q`.
-- Testy nesahají na hardware, Bluetooth, registry ani síť. Testuje se čistá logika (parsování, výběr zařízení, …).
+- Unit testy nesahají na hardware, Bluetooth, registry ani síť. Testuje se čistá logika (parsování, výběr zařízení, …).
+- E2E testy `tests/HeadsetSwitch.E2ETests` (xUnit + FlaUI.UIA3): `dotnet test tests/HeadsetSwitch.E2ETests -nologo -v q`. Spusť je po změně UI / menu / motivu. Aplikaci spouštějí v testovacím režimu (`HEADSETSWITCH_TEST_MODE=1`) s falešným zdrojem zařízení a izolovaným klíčem `HKCU\Software\HeadsetSwitch.Test`, takže nesahají na skutečná sluchátka ani skutečná nastavení. Na chvíli ukážou menu na obrazovce; vyžadují interaktivní plochu. Pokud běží Debug instance z `/dev-run`, je `HeadsetSwitch.exe` zamčený a build E2E selže.
+- E2E nejsou součástí `dotnet test tests/HeadsetSwitch.Tests`. V CI běží v samostatném jobu s `continue-on-error`.
