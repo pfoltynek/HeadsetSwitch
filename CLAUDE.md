@@ -10,6 +10,7 @@
 ## Instalace
 
 - Aplikace se vždy instaluje do profilu uživatele (`%LOCALAPPDATA%`), bez admin práv a bez zápisů do `Program Files` nebo `HKLM`.
+- Koncoví uživatelé používají `Setup.exe` (Velopack, `scripts/pack.ps1`) z GitHub Releases; vydání sestavuje GitHub Actions (`release.yml`) po pushi tagu `v<verze>`. `scripts/install.ps1` zůstává jen jako vývojářská instalace ze zdrojů.
 
 ## Evidence požadavků (`todos/`)
 
@@ -66,7 +67,7 @@ Pravidla pro šetření tokenů:
 - `/dev-run [diag|connect|disconnect|restore]`: sestaví a spustí Debug verzi (ukončí běžící instanci), ukáže nové řádky logu.
 - `win-audio-interop`: referenční hodnoty a pasti nativních API. Načti před úpravou interop kódu místo hledání dokumentace. Po změně GUID nebo konstant ho aktualizuj.
 - `/todo add|backlog|start|done|list …`: založení a přesuny úkolů v `todos/`.
-- `/release [major|minor|patch]`: vydání verze. Commit jen po potvrzení, push nikdy bez pokynu.
+- `/release [major|minor|patch]`: vydání verze (verze v csproj, commit a tag `v<verze>`; balíčky pak sestaví GitHub Actions). Commit jen po potvrzení, push nikdy bez pokynu.
 - `add-headset-support`: postup při nerozpoznaných sluchátkách nebo přidání nové značky či zdroje baterie.
 
 ## Testy

@@ -14,7 +14,8 @@ You keep `README.md` (English) and `README.cz.md` (Czech) in sync with the code 
    - CLI switches → `src/HeadsetSwitch/Program.cs`
    - menu and usage → `src/HeadsetSwitch/TrayContext.cs`
    - registry and paths → `AppSettings.cs`, `Log.cs`
-   - installation → `scripts/install.ps1`, `scripts/uninstall.ps1` (only the `.SYNOPSIS` headers / parameters)
+   - installation, updates and releases → `scripts/pack.ps1`, `src/HeadsetSwitch/InstallHooks.cs`, `src/HeadsetSwitch/UpdateService.cs`, `.github/workflows/*.yml`
+   - developer install → `scripts/install.ps1`, `scripts/uninstall.ps1` (only the `.SYNOPSIS` headers / parameters)
 3. Edit only the sections affected by the change, with small Edits, in **both** files. Do not rewrite a README and do not add sections unless necessary.
 4. Do not touch `todos/` (the main agent does that).
 

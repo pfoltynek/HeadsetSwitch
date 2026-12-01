@@ -14,7 +14,7 @@ Malá aplikace v oznamovací oblasti Windows (u hodin), která jedním klikem p�
 ## Ovládání
 
 - **Levý klik**: připojit / odpojit
-- **Pravý klik**: menu se stavem, baterií, výběrem sluchátek, *Spouštět po přihlášení* a *Ukončit*
+- **Pravý klik**: menu se stavem, baterií, výběrem sluchátek, *Nastavení…*, *Spouštět po přihlášení*, *Zkontrolovat aktualizace* a *Ukončit*
 
 Když je spárovaných sluchátek víc, vyberou se naposledy zvolená, jinak právě připojená, jinak první v seznamu.
 
@@ -34,46 +34,49 @@ Omezení: sluchátka připojená jen přes Bluetooth LE Audio (bez klasického A
 
 ## Instalace
 
-Potřeba je .NET 11 SDK (nebo novější). Admin práva potřeba nejsou, vše se instaluje jen pro aktuálního uživatele.
+Stáhněte si `Setup.exe` pro svůj systém (x64 nebo ARM64) ze stránky Releases na GitHub repozitáři a spusťte ho. Instaluje se jen pro aktuálního uživatele do `%LOCALAPPDATA%\HeadsetSwitch`, nepotřebuje admin práva ani nainstalované .NET. Přidá zástupce do nabídky Start a zapne spouštění po přihlášení. `Setup.exe` zatím není podepsaný, takže může zobrazit varování SmartScreen: klikněte na *Další informace* → *Přesto spustit*.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\install.ps1
-```
+- **První spuštění**: pokud ještě nejsou vybraná sluchátka, otevře se okno Nastavení pro jejich výběr. Když žádná nejsou spárovaná, nabídne odkaz do nastavení Bluetooth ve Windows.
+- **Aktualizace**: aplikace hledá novou verzi krátce po spuštění a pak denně, stáhne ji na pozadí a nainstaluje při ukončení aplikace. Lze také použít *Zkontrolovat aktualizace* v menu v oznamovací oblasti.
+- **Odinstalace**: Nastavení Windows → Aplikace → HeadsetSwitch. Odstraní i autostart a nastavení aplikace.
+- **Přechod z `install.ps1`**: `Setup.exe` odstraní starou instalaci v `%LOCALAPPDATA%\Programs\HeadsetSwitch` (ukončí její běžící instanci) a ponechá vybraná sluchátka i volbu autostartu.
 
-Skript:
+## Nastavení
 
-1. zkontroluje .NET SDK,
-2. ukončí běžící instanci,
-3. odstraní starou verzi pod názvem *AirPodOnOff*, pokud je nainstalovaná (vybraná sluchátka převezme),
-4. sestaví aplikaci do `%LOCALAPPDATA%\Programs\HeadsetSwitch`,
-5. zapne spouštění po přihlášení,
-6. aplikaci spustí. Ta si sama jednou připne ikonu vedle hodin, aby nebyla schovaná pod šipkou **^**.
+*Nastavení…* v menu v oznamovací oblasti: sluchátka k ovládání, *Spouštět po přihlášení* a jazyk (*Automaticky* / English / Čeština). Aplikace je lokalizovaná do angličtiny a češtiny.
 
-Stejným příkazem se aplikace i **aktualizuje** na aktuální zdrojáky.
-
-Volby: `-NoAutoStart` (bez autostartu), `-NoStart` (jen nainstalovat), `-InstallDir <cesta>`.
-
-### Odinstalace
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\uninstall.ps1
-```
-
-Smaže aplikaci, autostart, nastavení i log. S `-KeepSettings` ponechá nastavení a log.
-
-### Ruční sestavení
-
-```powershell
-dotnet publish src/HeadsetSwitch -c Release -o "$env:LOCALAPPDATA\Programs\HeadsetSwitch"
-```
+## Příkazový řádek a diagnostika
 
 Z příkazové řádky (např. pro zástupce nebo klávesovou zkratku): `HeadsetSwitch.exe --connect` / `--disconnect`.
 
 Diagnostika (vypíše audio endpointy, Bluetooth adresy, baterii a nalezená sluchátka):
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\HeadsetSwitch\HeadsetSwitch.exe" --diag | Out-String
+& "$env:LOCALAPPDATA\HeadsetSwitch\current\HeadsetSwitch.exe" --diag | Out-String
 ```
+
+## Sestavení ze zdrojů
+
+Potřeba je .NET 11 SDK. Samostatné sestavení do jednoho souboru pro jednu platformu:
+
+```powershell
+dotnet publish src/HeadsetSwitch -p:PublishProfile=win-x64    # nebo win-arm64
+```
+
+Instalátor a balíčky aktualizací (Velopack, výstup v `releases\<rid>`):
+
+```powershell
+scripts\pack.ps1 -Version 1.0.0 [-Rid win-x64|win-arm64]
+```
+
+Pro vývoj lze aplikaci dál sestavit a nainstalovat přímo ze zdrojů (do `%LOCALAPPDATA%\Programs\HeadsetSwitch`, s autostartem; volby `-NoAutoStart`, `-NoStart`, `-InstallDir`) a zase odstranit:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install.ps1
+powershell -ExecutionPolicy Bypass -File scripts\uninstall.ps1   # -KeepSettings ponechá nastavení a log
+```
+
+Vydání sestavuje GitHub Actions z tagu `v<verze>`.
 
 ## Licence
 

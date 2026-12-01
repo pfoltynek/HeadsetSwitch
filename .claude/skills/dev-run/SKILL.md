@@ -10,14 +10,14 @@ Argument: `$ARGUMENTS` (empty = start the tray app).
 Paths (from the repository root):
 - project: `src/HeadsetSwitch/HeadsetSwitch.csproj`
 - Debug exe: `src/HeadsetSwitch/bin/Debug/net11.0-windows10.0.19041.0/HeadsetSwitch.exe`
-- installed version: `$env:LOCALAPPDATA\Programs\HeadsetSwitch\HeadsetSwitch.exe`
+- installed version: `$env:LOCALAPPDATA\HeadsetSwitch\current\HeadsetSwitch.exe` (Velopack install); if missing, the legacy `$env:LOCALAPPDATA\Programs\HeadsetSwitch\HeadsetSwitch.exe` (`scripts/install.ps1`)
 - log: `$env:LOCALAPPDATA\HeadsetSwitch\log.txt`
 
 The app holds the mutex `Local\HeadsetSwitch.SingleInstance`, so a second instance exits silently. Before starting the Debug version always stop the running instance (including the installed one) and tell the user in one sentence.
 
 ## Steps (PowerShell)
 
-1. `restore`: `Get-Process HeadsetSwitch -EA SilentlyContinue | Stop-Process -Force`, start the installed version (`Start-Process`) and stop here.
+1. `restore`: `Get-Process HeadsetSwitch -EA SilentlyContinue | Stop-Process -Force`, start the installed version (`Start-Process`, path as above) and stop here.
 2. Otherwise stop the running instance:
    `Get-Process HeadsetSwitch -EA SilentlyContinue | Stop-Process -Force; Get-Process HeadsetSwitch -EA SilentlyContinue | Wait-Process -Timeout 10`
 3. Build:
