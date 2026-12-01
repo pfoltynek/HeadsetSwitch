@@ -2,6 +2,7 @@
 
 - **ID:** 018
 - **Vytvořeno:** 2026-12-01
+- **Dokončeno:** 2026-12-01
 
 ## Popis
 
@@ -23,3 +24,5 @@ Implementováno (merge `impl/018-auto-update`): `UpdateService.cs` (Velopack `Up
 Zbývá:
 - Doplnit skutečnou adresu repozitáře do konstanty `RepoUrl` v `UpdateService.cs` (teď `OWNER`).
 - Ověřit proti skutečnému release na GitHubu (závisí na 020).
+
+- Ověřeno uživatelem 2026-12-01 aktualizací nainstalované 1.0.0 na 1.1.0 (https://github.com/pfoltynek/HeadsetSwitch/releases/tag/v1.1.0): kontrola aktualizací, oranžová tečka a tooltip, položka „Aktualizovat na verzi 1.1.0 a restartovat“, restart do nové verze, ikona zůstala vidět, okno O aplikaci ve verzi 1.1.0.

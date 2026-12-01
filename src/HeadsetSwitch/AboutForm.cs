@@ -25,7 +25,7 @@ internal sealed class AboutForm : Form
     private readonly List<Label> _labels = [];
     private readonly List<LinkLabel> _links = [];
     private readonly Button _noticesButton = new() { AutoSize = true, Text = Strings.AboutThirdParty };
-    private readonly Button _closeButton = new() { AutoSize = true, Text = Strings.AboutClose, DialogResult = DialogResult.OK };
+    private readonly Button _closeButton = new() { AutoSize = true, Text = Strings.AboutClose };
     private readonly TextBox _notices = new()
     {
         Multiline = true,
@@ -48,6 +48,9 @@ internal sealed class AboutForm : Form
         MinimizeBox = false;
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterScreen;
+        // The window is modeless (Show, not ShowDialog), so a button DialogResult would not close it.
+        // Esc and Enter go through Accept/CancelButton to this click handler.
+        _closeButton.Click += (_, _) => Close();
         AcceptButton = _closeButton;
         CancelButton = _closeButton;
         try { if (Environment.ProcessPath is { } exe) Icon = Icon.ExtractAssociatedIcon(exe); }
