@@ -38,9 +38,9 @@ internal sealed record AppleBattery(
 
         return string.Join(" · ", new[]
         {
-            Part("L", Left, LeftCharging),
-            Part("P", Right, RightCharging),
-            Part("pouzdro", Case, CaseCharging),
+            Part(Strings.BatteryLeft, Left, LeftCharging),
+            Part(Strings.BatteryRight, Right, RightCharging),
+            Part(Strings.BatteryCase, Case, CaseCharging),
         }.Where(s => s.Length > 0));
     }
 }

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="NoDeviceTitle" xml:space="preserve"><value>No Bluetooth headphones</value></data>
+  <data name="NoDeviceText" xml:space="preserve"><value>Pair your headphones first in Settings → Bluetooth &amp; devices.</value></data>
+  <data name="ConnectRejected" xml:space="preserve"><value>Windows rejected the connection.</value></data>
+  <data name="DisconnectRejected" xml:space="preserve"><value>Windows rejected the disconnection.</value></data>
+  <data name="DefaultDeviceName" xml:space="preserve"><value>Headphones</value></data>
+  <data name="ConnectFailedApple" xml:space="preserve"><value>Could not connect. Are the headphones out of the case and not connected to another device?</value></data>
+  <data name="ConnectFailedGeneric" xml:space="preserve"><value>Could not connect. Are the headphones on, in range and not connected to another device?</value></data>
+  <data name="Battery" xml:space="preserve"><value>Battery {0} %</value></data>
+  <data name="StatusNoDevice" xml:space="preserve"><value>no paired device</value></data>
+  <data name="StatusConnecting" xml:space="preserve"><value>connecting…</value></data>
+  <data name="StatusDisconnecting" xml:space="preserve"><value>disconnecting…</value></data>
+  <data name="StatusConnected" xml:space="preserve"><value>connected</value></data>
+  <data name="StatusDisconnected" xml:space="preserve"><value>disconnected</value></data>
+  <data name="MenuDisconnect" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="MenuConnect" xml:space="preserve"><value>Connect</value></data>
+  <data name="MenuDevices" xml:space="preserve"><value>Devices</value></data>
+  <data name="DeviceConnectedSuffix" xml:space="preserve"><value>{0} (connected)</value></data>
+  <data name="MenuBluetoothSettings" xml:space="preserve"><value>Bluetooth settings…</value></data>
+  <data name="MenuAutoStart" xml:space="preserve"><value>Start at sign-in</value></data>
+  <data name="MenuExit" xml:space="preserve"><value>Exit</value></data>
+  <data name="AutoStartTitle" xml:space="preserve"><value>Start at sign-in</value></data>
+  <data name="BatteryLeft" xml:space="preserve"><value>L</value></data>
+  <data name="BatteryRight" xml:space="preserve"><value>R</value></data>
+  <data name="BatteryCase" xml:space="preserve"><value>Case</value></data>
+  <data name="CliNoDevice" xml:space="preserve"><value>No paired Bluetooth audio device found.</value></data>
+  <data name="CliAlreadyConnected" xml:space="preserve"><value>'{0}' is already connected.</value></data>
+  <data name="CliAlreadyDisconnected" xml:space="preserve"><value>'{0}' is already disconnected.</value></data>
+  <data name="CliReconnectAccepted" xml:space="preserve"><value>'{0}': reconnect accepted by {1}/{2} profiles.</value></data>
+  <data name="CliDisconnectAccepted" xml:space="preserve"><value>'{0}': disconnect accepted by {1}/{2} profiles.</value></data>
+  <data name="CliDoneConnected" xml:space="preserve"><value>Done: connected.</value></data>
+  <data name="CliDoneDisconnected" xml:space="preserve"><value>Done: disconnected.</value></data>
+  <data name="CliTimeout" xml:space="preserve"><value>Timed out waiting for the state change.</value></data>
+</root>

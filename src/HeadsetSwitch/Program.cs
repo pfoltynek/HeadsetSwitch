@@ -5,6 +5,8 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
+        Localization.Apply();
+
         switch (args)
         {
             case ["--diag"]:
@@ -51,17 +53,17 @@ internal static class Diagnostics
         var device = TrayContext.SelectDevice(BluetoothAudio.GetDevices());
         if (device is null)
         {
-            Console.WriteLine("No paired Bluetooth audio device found.");
+            Console.WriteLine(Strings.CliNoDevice);
             return 2;
         }
         if (device.Connected == connect)
         {
-            Console.WriteLine($"'{device.Name}' already {(connect ? "connected" : "disconnected")}.");
+            Console.WriteLine(string.Format(connect ? Strings.CliAlreadyConnected : Strings.CliAlreadyDisconnected, device.Name));
             return 0;
         }
 
         var accepted = BluetoothAudio.Send(device, connect);
-        Console.WriteLine($"'{device.Name}': {(connect ? "reconnect" : "disconnect")} accepted by {accepted}/{device.FilterIds.Count} profiles.");
+        Console.WriteLine(string.Format(connect ? Strings.CliReconnectAccepted : Strings.CliDisconnectAccepted, device.Name, accepted, device.FilterIds.Count));
         if (accepted == 0) return 1;
 
         var deadline = DateTime.Now.AddSeconds(15);
@@ -71,11 +73,11 @@ internal static class Diagnostics
             var now = BluetoothAudio.GetDevices().FirstOrDefault(d => d.Key == device.Key);
             if (now?.Connected == connect)
             {
-                Console.WriteLine($"Done: {(connect ? "connected" : "disconnected")}.");
+                Console.WriteLine(connect ? Strings.CliDoneConnected : Strings.CliDoneDisconnected);
                 return 0;
             }
         }
-        Console.WriteLine("Timed out waiting for the state change.");
+        Console.WriteLine(Strings.CliTimeout);
         return 1;
     }
 

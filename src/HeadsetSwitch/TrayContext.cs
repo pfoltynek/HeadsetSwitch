@@ -50,6 +50,7 @@ internal sealed class TrayContext : ApplicationContext
         _poll.Tick += (_, _) => { PinTrayIcon(); _ = RefreshAsync(); };
         _debounce.Tick += (_, _) => { _debounce.Stop(); _ = RefreshAsync(); };
         _poll.Start();
+        Localization.Changed += OnLanguageChanged;
 
         try
         {
@@ -68,6 +69,8 @@ internal sealed class TrayContext : ApplicationContext
 
         _ = RefreshAsync();
     }
+
+    private void OnLanguageChanged() => _ui.Post(_ => UpdateTray(), null); // the menu is rebuilt on every Opening
 
     private void PinTrayIcon()
     {
@@ -124,7 +127,7 @@ internal sealed class TrayContext : ApplicationContext
         var device = _current;
         if (device is null)
         {
-            Notify("Žádná Bluetooth sluchátka", "Nejdřív spáruj sluchátka v Nastavení → Bluetooth a zařízení.", ToolTipIcon.Warning);
+            Notify(Strings.NoDeviceTitle, Strings.NoDeviceText, ToolTipIcon.Warning);
             return;
         }
 
@@ -140,7 +143,7 @@ internal sealed class TrayContext : ApplicationContext
         if (accepted == 0)
         {
             EndPending();
-            Notify(device.Name, connect ? "Windows odmítl připojení." : "Windows odmítl odpojení.", ToolTipIcon.Error);
+            Notify(device.Name, connect ? Strings.ConnectRejected : Strings.DisconnectRejected, ToolTipIcon.Error);
         }
         await RefreshAsync();
     }
@@ -157,10 +160,10 @@ internal sealed class TrayContext : ApplicationContext
         {
             EndPending();
             if (target)
-                Notify(_current?.Name ?? "Sluchátka",
+                Notify(_current?.Name ?? Strings.DefaultDeviceName,
                     _current?.IsApple == true
-                        ? "Nepodařilo se připojit. Jsou sluchátka vyndaná z pouzdra a nejsou připojená k jinému zařízení?"
-                        : "Nepodařilo se připojit. Jsou sluchátka zapnutá, v dosahu a nejsou připojená k jinému zařízení?",
+                        ? Strings.ConnectFailedApple
+                        : Strings.ConnectFailedGeneric,
                     ToolTipIcon.Warning);
         }
     }
@@ -189,7 +192,7 @@ internal sealed class TrayContext : ApplicationContext
     {
         if (_current?.Connected != true) return null;
         if (_battery is not null && DateTime.Now - _battery.Timestamp < BatteryMaxAge) return _battery.ToString();
-        return _current.Battery is { } level ? $"Baterie {level} %" : null;
+        return _current.Battery is { } level ? string.Format(Strings.Battery, level) : null;
     }
 
     private TrayState CurrentState() =>
@@ -200,10 +203,10 @@ internal sealed class TrayContext : ApplicationContext
 
     private string StatusText() => CurrentState() switch
     {
-        TrayState.NoDevice => "žádné spárované zařízení",
-        TrayState.Busy => _pendingTarget == true ? "připojuji…" : "odpojuji…",
-        TrayState.Connected => "připojeno",
-        _ => "odpojeno",
+        TrayState.NoDevice => Strings.StatusNoDevice,
+        TrayState.Busy => _pendingTarget == true ? Strings.StatusConnecting : Strings.StatusDisconnecting,
+        TrayState.Connected => Strings.StatusConnected,
+        _ => Strings.StatusDisconnected,
     };
 
     private void UpdateTray()
@@ -226,18 +229,18 @@ internal sealed class TrayContext : ApplicationContext
         _menu.Items.Add(new ToolStripSeparator());
 
         var connected = _current?.Connected == true;
-        var action = new ToolStripMenuItem(connected ? "Odpojit" : "Připojit", null, (_, _) => _ = SetConnectionAsync(!connected))
+        var action = new ToolStripMenuItem(connected ? Strings.MenuDisconnect : Strings.MenuConnect, null, (_, _) => _ = SetConnectionAsync(!connected))
         {
             Enabled = _current is not null && _pendingTarget is null,
         };
         action.Font = new Font(action.Font, FontStyle.Bold);
         _menu.Items.Add(action);
 
-        var devicesMenu = new ToolStripMenuItem("Zařízení") { Enabled = _devices.Count > 0 };
+        var devicesMenu = new ToolStripMenuItem(Strings.MenuDevices) { Enabled = _devices.Count > 0 };
         foreach (var device in _devices)
         {
             var d = device;
-            var label = d.Connected ? $"{d.Name} (připojeno)" : d.Name;
+            var label = d.Connected ? string.Format(Strings.DeviceConnectedSuffix, d.Name) : d.Name;
             devicesMenu.DropDownItems.Add(new ToolStripMenuItem(label, null, (_, _) =>
             {
                 AppSettings.SelectedDevice = d.Key;
@@ -249,17 +252,17 @@ internal sealed class TrayContext : ApplicationContext
         }
         _menu.Items.Add(devicesMenu);
 
-        _menu.Items.Add(new ToolStripMenuItem("Nastavení Bluetooth…", null, (_, _) => OpenUri("ms-settings:bluetooth")));
+        _menu.Items.Add(new ToolStripMenuItem(Strings.MenuBluetoothSettings, null, (_, _) => OpenUri("ms-settings:bluetooth")));
         _menu.Items.Add(new ToolStripSeparator());
 
-        _menu.Items.Add(new ToolStripMenuItem("Spouštět po přihlášení", null, (_, _) =>
+        _menu.Items.Add(new ToolStripMenuItem(Strings.MenuAutoStart, null, (_, _) =>
         {
             try { AppSettings.AutoStart = !AppSettings.AutoStart; }
-            catch (Exception ex) { Notify("Automatické spouštění", ex.Message, ToolTipIcon.Error); }
+            catch (Exception ex) { Notify(Strings.AutoStartTitle, ex.Message, ToolTipIcon.Error); }
         })
         { Checked = AppSettings.AutoStart });
 
-        _menu.Items.Add(new ToolStripMenuItem("Ukončit", null, (_, _) => ExitThread()));
+        _menu.Items.Add(new ToolStripMenuItem(Strings.MenuExit, null, (_, _) => ExitThread()));
 
         _ = RefreshAsync();
     }
@@ -295,6 +298,7 @@ internal sealed class TrayContext : ApplicationContext
     protected override void ExitThreadCore()
     {
         SystemEvents.UserPreferenceChanged -= OnUserPreferenceChanged;
+        Localization.Changed -= OnLanguageChanged;
         _poll.Stop();
         _debounce.Stop();
         _audioWatcher?.Dispose();
