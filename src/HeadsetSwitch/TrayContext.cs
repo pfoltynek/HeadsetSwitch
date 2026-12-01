@@ -255,6 +255,7 @@ internal sealed class TrayContext : ApplicationContext
         _menu.Items.Add(new ToolStripMenuItem(Strings.MenuBluetoothSettings, null, (_, _) => OpenUri("ms-settings:bluetooth")));
         _menu.Items.Add(new ToolStripSeparator());
 
+        _menu.Items.Add(new ToolStripMenuItem(Strings.MenuSettings, null, (_, _) => SettingsForm.ShowSingle(() => _ = RefreshAsync())));
         _menu.Items.Add(new ToolStripMenuItem(Strings.MenuAutoStart, null, (_, _) =>
         {
             try { AppSettings.AutoStart = !AppSettings.AutoStart; }

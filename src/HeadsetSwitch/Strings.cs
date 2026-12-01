@@ -45,4 +45,15 @@ internal static class Strings
     public static string CliDoneConnected => Get("CliDoneConnected");
     public static string CliDoneDisconnected => Get("CliDoneDisconnected");
     public static string CliTimeout => Get("CliTimeout");
+    public static string MenuSettings => Get("MenuSettings");
+    public static string SettingsTitle => Get("SettingsTitle");
+    public static string SettingsHeadset => Get("SettingsHeadset");
+    public static string SettingsLoading => Get("SettingsLoading");
+    public static string SettingsNoDevices => Get("SettingsNoDevices");
+    public static string SettingsAutoStart => Get("SettingsAutoStart");
+    public static string SettingsLanguage => Get("SettingsLanguage");
+    public static string LanguageAuto => Get("LanguageAuto");
+    public static string SettingsOk => Get("SettingsOk");
+    public static string SettingsCancel => Get("SettingsCancel");
+    public static string SettingsSaveFailed => Get("SettingsSaveFailed");
 }
