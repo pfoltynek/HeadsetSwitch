@@ -49,8 +49,8 @@ internal static class AppSettings
         set
         {
             using var key = Registry.CurrentUser.CreateSubKey(RunKey);
-            if (value) key.SetValue(RunValue, $"\"{Environment.ProcessPath}\"");
-            else key.DeleteValue(RunValue, false);
+            if (!value) key.DeleteValue(RunValue, false);
+            else if (Environment.ProcessPath is { } exe) key.SetValue(RunValue, SettingsViewModel.BuildRunCommand(exe));
         }
     }
 

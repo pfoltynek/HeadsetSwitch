@@ -36,4 +36,15 @@
   <data name="CliDoneConnected" xml:space="preserve"><value>Done: connected.</value></data>
   <data name="CliDoneDisconnected" xml:space="preserve"><value>Done: disconnected.</value></data>
   <data name="CliTimeout" xml:space="preserve"><value>Timed out waiting for the state change.</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Settings…</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>HeadsetSwitch settings</value></data>
+  <data name="SettingsHeadset" xml:space="preserve"><value>Headphones for left-click connect:</value></data>
+  <data name="SettingsLoading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="SettingsNoDevices" xml:space="preserve"><value>No paired headphones</value></data>
+  <data name="SettingsAutoStart" xml:space="preserve"><value>Start after sign-in</value></data>
+  <data name="SettingsLanguage" xml:space="preserve"><value>Language:</value></data>
+  <data name="LanguageAuto" xml:space="preserve"><value>Automatic</value></data>
+  <data name="SettingsOk" xml:space="preserve"><value>OK</value></data>
+  <data name="SettingsCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="SettingsSaveFailed" xml:space="preserve"><value>Could not save the settings: {0}</value></data>
 </root>
