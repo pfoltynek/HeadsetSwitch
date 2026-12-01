@@ -54,6 +54,19 @@ internal static class AppSettings
         }
     }
 
+    /// <summary>Raw Run value (the launch command) or null when autostart is off.</summary>
+    public static string? AutoStartCommand
+    {
+        get
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(RunKey);
+            return key?.GetValue(RunValue) as string;
+        }
+    }
+
+    /// <summary>Removes all app settings (uninstall).</summary>
+    public static void DeleteAll() => Registry.CurrentUser.DeleteSubKeyTree(SettingsKey, throwOnMissingSubKey: false);
+
     /// <summary>
     /// Shows the tray icon next to the clock instead of the ^ overflow, once per install,
     /// so a later manual unpin by the user is respected. Explorer creates the
