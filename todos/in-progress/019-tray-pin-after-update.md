@@ -9,7 +9,7 @@ Ikona se připne do oznamovací oblasti jednou i po instalaci a aktualizaci pře
 
 ## Akceptační kritéria
 
-- [ ] Po instalaci přes Velopack je ikona vidět vedle hodin.
+- [x] Po instalaci přes Velopack je ikona vidět vedle hodin. (ověřeno uživatelem 2026-12-01)
 - [ ] Po aktualizaci zůstane ikona vidět (nebo schovaná, pokud ji uživatel schoval).
 
 ## Poznámky

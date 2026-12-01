@@ -45,10 +45,10 @@ internal static class LegacyInstall
     }
 
     /// <summary>
-    /// Whether the install hook should write the Run value. Legacy install present: only if its autostart was on
-    /// (Run value launches from the legacy dir). Otherwise: when there is no Run value yet (fresh install) or it
-    /// still points into the already deleted legacy dir; any other existing value (reinstall) is kept.
+    /// Whether the install hook should write the Run value (pointing it to the installed exe). Autostart that is on
+    /// (any non-blank Run value, e.g. a dev build or the legacy install) is kept on and redirected to the installed
+    /// exe. With no value: a fresh install turns autostart on; a migrated legacy install keeps it off, as it was.
     /// </summary>
     public static bool ShouldEnableAutoStartOnInstall(bool legacyDirExists, string? runValue, string legacyDir) =>
-        legacyDirExists ? ShouldRewriteRunValue(runValue, legacyDir) : runValue is null || ShouldRewriteRunValue(runValue, legacyDir);
+        !string.IsNullOrWhiteSpace(runValue) || !legacyDirExists;
 }
