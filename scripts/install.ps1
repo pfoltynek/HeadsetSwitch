@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Builds and installs HeadsetSwitch for the current user (no admin rights needed).
+    Builds (self-contained, single file) and installs HeadsetSwitch for the current user (no admin rights needed).
 
 .DESCRIPTION
     - stops a running instance
@@ -74,8 +74,18 @@ if ($legacy -or (Test-Path $legacyDir) -or (Test-Path $legacySettings)) {
 
 # 4. Build + publish
 Write-Step "Publishing to $InstallDir"
-& dotnet publish $project -c Release -o $InstallDir -nologo -v q
-if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed (exit code $LASTEXITCODE)." }
+$rid = if ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -eq 'Arm64') { 'win-arm64' } else { 'win-x64' }
+# Publish to a temp dir first so stale files of older (framework-dependent) installs do not survive
+$staging = Join-Path ([IO.Path]::GetTempPath()) "HeadsetSwitch-publish-$PID"
+try {
+    & dotnet publish $project -p:PublishProfile=$rid -o $staging -nologo -v q
+    if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed (exit code $LASTEXITCODE)." }
+    if (Test-Path $InstallDir) { Get-ChildItem $InstallDir -Force | Remove-Item -Recurse -Force }
+    else { New-Item $InstallDir -ItemType Directory | Out-Null }
+    Copy-Item (Join-Path $staging '*') $InstallDir -Recurse -Force
+} finally {
+    Remove-Item $staging -Recurse -Force -ErrorAction SilentlyContinue
+}
 
 # 5. Autostart
 if ($NoAutoStart) {
