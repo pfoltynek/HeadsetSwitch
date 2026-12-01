@@ -11,3 +11,9 @@ Ikona se připne do oznamovací oblasti jednou i po instalaci a aktualizaci pře
 
 - [ ] Po instalaci přes Velopack je ikona vidět vedle hodin.
 - [ ] Po aktualizaci zůstane ikona vidět (nebo schovaná, pokud ji uživatel schoval).
+
+## Poznámky
+
+Implementováno (merge `impl/019-tray-pin`): `TrayPromotion.cs` (`Decide`, `NormalizePath` s KNOWNFOLDERID prefixem). Když náš záznam v `NotifyIconSettings` nemá `IsPromoted`, převezme se hodnota ze staršího záznamu HeadsetSwitch v instalační složce (Velopack, pak stará `Programs\HeadsetSwitch`), jinak se připne (1). Vývojové buildy jinde se ignorují. Globální příznak „připnuto jednou“ zrušen.
+
+Zbývá: ruční ověření po skutečné instalaci a aktualizaci přes Velopack.
