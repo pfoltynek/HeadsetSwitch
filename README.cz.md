@@ -34,7 +34,7 @@ Omezení: sluchátka připojená jen přes Bluetooth LE Audio (bez klasického A
 
 ## Instalace
 
-Stáhněte si `Setup.exe` pro svůj systém (x64 nebo ARM64) ze stránky Releases na GitHub repozitáři a spusťte ho. Instaluje se jen pro aktuálního uživatele do `%LOCALAPPDATA%\HeadsetSwitch`, nepotřebuje admin práva ani nainstalované .NET. Přidá zástupce do nabídky Start a zapne spouštění po přihlášení. `Setup.exe` zatím není podepsaný, takže může zobrazit varování SmartScreen: klikněte na *Další informace* → *Přesto spustit*.
+Podporováno: Windows 10/11 na x64 i ARM64 (nativní sestavení, bez emulace). Instalátor pro svůj systém stáhněte ze stránky Releases na GitHub repozitáři a spusťte ho: `HeadsetSwitch-win-x64-Setup.exe` (x64) nebo `HeadsetSwitch-win-arm64-Setup.exe` (ARM64). Architekturu zjistíte v Nastavení → Systém → Informace → Typ systému. Každá architektura se aktualizuje jen z vlastních souborů vydání. Instaluje se jen pro aktuálního uživatele do `%LOCALAPPDATA%\HeadsetSwitch`, nepotřebuje admin práva ani nainstalované .NET. Přidá zástupce do nabídky Start a zapne spouštění po přihlášení. `Setup.exe` zatím není podepsaný, takže může zobrazit varování SmartScreen: klikněte na *Další informace* → *Přesto spustit*.
 
 - **První spuštění**: pokud ještě nejsou vybraná sluchátka, otevře se okno Nastavení pro jejich výběr. Když žádná nejsou spárovaná, nabídne odkaz do nastavení Bluetooth ve Windows.
 - **Aktualizace**: aplikace hledá novou verzi krátce po spuštění a pak denně, stáhne ji na pozadí a nainstaluje při ukončení aplikace. Lze také použít *Zkontrolovat aktualizace* v menu v oznamovací oblasti.

@@ -34,7 +34,7 @@ Limitation: headphones connected only over Bluetooth LE Audio (without classic A
 
 ## Installation
 
-Download `Setup.exe` for your system (x64 or ARM64) from the Releases page of the GitHub repository and run it. It installs for the current user only into `%LOCALAPPDATA%\HeadsetSwitch`, needs no admin rights and no installed .NET. It adds a Start menu shortcut and enables start at sign-in. `Setup.exe` is not code-signed yet, so Windows SmartScreen may warn: click *More info* → *Run anyway*.
+Supported: Windows 10/11 on x64 and ARM64 (native builds, no emulation). Download the installer for your system from the Releases page of the GitHub repository and run it: `HeadsetSwitch-win-x64-Setup.exe` (x64) or `HeadsetSwitch-win-arm64-Setup.exe` (ARM64). To find your architecture, open Settings → System → About → System type. Each architecture is updated only from its own release files. It installs for the current user only into `%LOCALAPPDATA%\HeadsetSwitch`, needs no admin rights and no installed .NET. It adds a Start menu shortcut and enables start at sign-in. `Setup.exe` is not code-signed yet, so Windows SmartScreen may warn: click *More info* → *Run anyway*.
 
 - **First run**: if no headphones are selected yet, the Settings window opens to pick them. If none are paired, it links to the Windows Bluetooth settings.
 - **Updates**: the app checks for a new version shortly after start and then daily, downloads it in the background and installs it when the app exits. You can also use *Check for updates* in the tray menu.

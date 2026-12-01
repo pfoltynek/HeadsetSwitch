@@ -23,3 +23,5 @@ jobs:
       - run: dotnet restore
       - run: dotnet build --no-restore -c Release
       - run: dotnet test tests/HeadsetSwitch.Tests -c Release --no-restore
+      # Catches ARM64-only breakage (the tests themselves run on x64).
+      - run: dotnet publish src/HeadsetSwitch -p:PublishProfile=win-arm64 -nologo

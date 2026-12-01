@@ -18,6 +18,9 @@ internal sealed class UpdateService
     public UpdateService()
     {
         var channel = ReleaseTarget.GetChannel(ReleaseTarget.GetRid(RuntimeInformation.ProcessArchitecture));
+        // Updates follow the running build, so an emulated x64 build stays on win-x64.
+        if (RuntimeInformation.OSArchitecture != RuntimeInformation.ProcessArchitecture)
+            Log.Write($"Running {RuntimeInformation.ProcessArchitecture} build on {RuntimeInformation.OSArchitecture} OS; update channel: {channel}.");
         _manager = new UpdateManager(new GithubSource(RepoUrl, null, false), new UpdateOptions { ExplicitChannel = channel });
     }
 
