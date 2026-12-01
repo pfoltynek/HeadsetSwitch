@@ -14,7 +14,7 @@ A small Windows tray app (next to the clock) that connects or disconnects paired
 ## Usage
 
 - **Left click**: connect / disconnect
-- **Right click**: menu with state, battery, headphone selection, *Start at sign-in* and *Exit*
+- **Right click**: menu with state, battery, headphone selection, *Settings…*, *Start at sign-in*, *Check for updates* and *Exit*
 
 When several headphones are paired, the last selected one is used, otherwise the one currently connected, otherwise the first in the list.
 
@@ -34,46 +34,49 @@ Limitation: headphones connected only over Bluetooth LE Audio (without classic A
 
 ## Installation
 
-Requires the .NET 11 SDK (or newer). No admin rights are needed, everything is installed for the current user only.
+Download `Setup.exe` for your system (x64 or ARM64) from the Releases page of the GitHub repository and run it. It installs for the current user only into `%LOCALAPPDATA%\HeadsetSwitch`, needs no admin rights and no installed .NET. It adds a Start menu shortcut and enables start at sign-in. `Setup.exe` is not code-signed yet, so Windows SmartScreen may warn: click *More info* → *Run anyway*.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\install.ps1
-```
+- **First run**: if no headphones are selected yet, the Settings window opens to pick them. If none are paired, it links to the Windows Bluetooth settings.
+- **Updates**: the app checks for a new version shortly after start and then daily, downloads it in the background and installs it when the app exits. You can also use *Check for updates* in the tray menu.
+- **Uninstall**: Windows Settings → Apps → HeadsetSwitch. This also removes autostart and the app settings.
+- **Upgrading from `install.ps1`**: running `Setup.exe` removes the old install in `%LOCALAPPDATA%\Programs\HeadsetSwitch` (stopping its running instance) and keeps your selected headphones and autostart choice.
 
-The script:
+## Settings
 
-1. checks the .NET SDK,
-2. stops a running instance,
-3. removes the old version named *AirPodOnOff* if installed (keeping the selected headphones),
-4. builds the app into `%LOCALAPPDATA%\Programs\HeadsetSwitch`,
-5. enables start at sign-in,
-6. starts the app. It pins its icon next to the clock once, so it is not hidden under the **^** arrow.
+*Settings…* in the tray menu: the headphones to control, *Start after sign-in*, and the language (*Automatic* / English / Čeština). The app is localized to English and Czech.
 
-Run the same command to **update** the app to the current sources.
-
-Options: `-NoAutoStart` (no autostart), `-NoStart` (install only), `-InstallDir <path>`.
-
-### Uninstall
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\uninstall.ps1
-```
-
-Removes the app, autostart, settings and log. With `-KeepSettings` the settings and log are kept.
-
-### Manual build
-
-```powershell
-dotnet publish src/HeadsetSwitch -c Release -o "$env:LOCALAPPDATA\Programs\HeadsetSwitch"
-```
+## Command line and diagnostics
 
 From the command line (e.g. for a shortcut or a hotkey): `HeadsetSwitch.exe --connect` / `--disconnect`.
 
 Diagnostics (lists audio endpoints, Bluetooth addresses, battery and detected headphones):
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\HeadsetSwitch\HeadsetSwitch.exe" --diag | Out-String
+& "$env:LOCALAPPDATA\HeadsetSwitch\current\HeadsetSwitch.exe" --diag | Out-String
 ```
+
+## Building from source
+
+Requires the .NET 11 SDK. Self-contained single-file build for one platform:
+
+```powershell
+dotnet publish src/HeadsetSwitch -p:PublishProfile=win-x64    # or win-arm64
+```
+
+Installer and update packages (Velopack, output in `releases\<rid>`):
+
+```powershell
+scripts\pack.ps1 -Version 1.0.0 [-Rid win-x64|win-arm64]
+```
+
+For development you can still build and install straight from the sources (to `%LOCALAPPDATA%\Programs\HeadsetSwitch`, with autostart; options `-NoAutoStart`, `-NoStart`, `-InstallDir`), and remove it again:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install.ps1
+powershell -ExecutionPolicy Bypass -File scripts\uninstall.ps1   # -KeepSettings keeps settings and log
+```
+
+Releases are built by GitHub Actions from a `v<version>` tag.
 
 ## License
 
