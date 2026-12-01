@@ -24,6 +24,21 @@ internal static class AppSettings
         }
     }
 
+    public static DateTimeOffset? LastUpdateCheck
+    {
+        get
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(SettingsKey);
+            return key?.GetValue("LastUpdateCheck") is string s &&
+                DateTimeOffset.TryParse(s, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.RoundtripKind, out var t) ? t : null;
+        }
+        set
+        {
+            using var key = Registry.CurrentUser.CreateSubKey(SettingsKey);
+            key.SetValue("LastUpdateCheck", value?.ToString("O", System.Globalization.CultureInfo.InvariantCulture) ?? "");
+        }
+    }
+
     public static bool FirstRunDone
     {
         get

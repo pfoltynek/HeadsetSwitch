@@ -49,4 +49,11 @@
   <data name="SettingsOk" xml:space="preserve"><value>OK</value></data>
   <data name="SettingsCancel" xml:space="preserve"><value>Zrušit</value></data>
   <data name="SettingsSaveFailed" xml:space="preserve"><value>Nastavení se nepodařilo uložit: {0}</value></data>
+  <data name="MenuCheckUpdates" xml:space="preserve"><value>Zkontrolovat aktualizace</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Aktualizace HeadsetSwitch</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>Používáte nejnovější verzi.</value></data>
+  <data name="UpdateDownloaded" xml:space="preserve"><value>Verze {0} byla stažena a nainstaluje se při ukončení nebo restartu HeadsetSwitch.</value></data>
+  <data name="UpdateError" xml:space="preserve"><value>Aktualizace se nepodařilo zkontrolovat. Zkuste to později.</value></data>
+  <data name="UpdateNotInstalled" xml:space="preserve"><value>Aktualizace jsou dostupné jen v nainstalované verzi.</value></data>
+  <data name="UpdateInProgress" xml:space="preserve"><value>Kontrola aktualizací už probíhá.</value></data>
 </root>

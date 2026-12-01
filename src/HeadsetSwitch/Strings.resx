@@ -49,4 +49,11 @@
   <data name="SettingsOk" xml:space="preserve"><value>OK</value></data>
   <data name="SettingsCancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="SettingsSaveFailed" xml:space="preserve"><value>Could not save the settings: {0}</value></data>
+  <data name="MenuCheckUpdates" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>HeadsetSwitch update</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>You are running the latest version.</value></data>
+  <data name="UpdateDownloaded" xml:space="preserve"><value>Version {0} has been downloaded and will be installed when HeadsetSwitch exits or restarts.</value></data>
+  <data name="UpdateError" xml:space="preserve"><value>Could not check for updates. Please try again later.</value></data>
+  <data name="UpdateNotInstalled" xml:space="preserve"><value>Updates are only available in the installed version.</value></data>
+  <data name="UpdateInProgress" xml:space="preserve"><value>An update check is already in progress.</value></data>
 </root>
