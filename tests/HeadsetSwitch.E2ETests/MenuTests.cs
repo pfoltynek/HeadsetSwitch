@@ -118,7 +118,10 @@ public class MenuTests
         var texts = window.FindAllDescendants().Select(e => e.Name ?? "").Where(t => t.Length > 0).ToArray();
         Assert.Contains(texts, t => System.Text.RegularExpressions.Regex.IsMatch(t, @"\d+\.\d+\.\d+"));
         Assert.DoesNotContain(texts, t => System.Text.RegularExpressions.Regex.IsMatch(t, @"\d+\.\d+\.\d+\+"));
-        window.Patterns.Window.Pattern.Close();
+
+        // The Close button must close the modeless window (regression: it only set DialogResult).
+        window.FindAllDescendants().First(e => e.Name == "Close").Patterns.Invoke.Pattern.Invoke();
+        AppSession.WaitFor(() => app.FramedWindows().Any() ? null : "closed", "About window closed");
     }
 
     private static Color Capture(Point p)
