@@ -15,4 +15,8 @@
     <Product>HeadsetSwitch</Product>
   </PropertyGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="HeadsetSwitch.Tests" />
+  </ItemGroup>
+
 </Project>
