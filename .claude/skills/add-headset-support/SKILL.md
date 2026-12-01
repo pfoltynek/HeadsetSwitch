@@ -37,4 +37,4 @@ Prefer `/implementation` with a spec built from the diagnosis. Guidelines:
 1. `build-check` subagent and tests.
 2. If `Interop/` or native API calls changed, the `interop-reviewer` subagent.
 3. `/dev-run diag`, `/dev-run connect`, `/dev-run disconnect` with the user's headphones. Only the user has them, so ask for confirmation.
-4. Add the new values to `win-audio-interop`, run `docs-sync` for the READMEs and add an item to `TODO.md`.
+4. Add the new values to `win-audio-interop`, run `docs-sync` for the READMEs and record the task in `todos/` (see `/todo`).

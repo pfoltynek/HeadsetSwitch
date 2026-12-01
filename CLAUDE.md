@@ -5,24 +5,40 @@
 - Skilly (`.claude/skills/`) a agenti (`.claude/agents/`) se píšou **anglicky**.
 - `README.md` je anglicky, `README.cz.md` česky. Obsah a pořadí sekcí obou souborů se drží stejné a mění se vždy oba najednou (agent `docs-sync`).
 - Aplikace je lokalizovaná do **angličtiny (výchozí) a češtiny**. Každý text viditelný uživateli (menu, okna, tooltipy, notifikace, chyby, instalátor) patří do resources v obou jazycích, nikdy ne natvrdo v kódu.
-- `TODO.md` a komunikace s uživatelem jsou česky.
+- Úkoly v `todos/` a komunikace s uživatelem jsou česky.
 
 ## Instalace
 
 - Aplikace se vždy instaluje do profilu uživatele (`%LOCALAPPDATA%`), bez admin práv a bez zápisů do `Program Files` nebo `HKLM`.
 
-## Evidence požadavků (`TODO.md`)
+## Evidence požadavků (`todos/`)
 
-Každý požadavek uživatele na projekt (funkce, oprava, úprava) se zapisuje do `TODO.md` v kořeni repozitáře.
+Každý požadavek uživatele na projekt (funkce, oprava, úprava) je jeden soubor `todos/<stav>/<ID>-<slug>.md`. Stav určuje adresář:
 
-- Soubor má tři sekce **v tomto pořadí**: `## Done`, `## In progress`, `## Backlog`.
-- Jedna položka = jeden řádek: `- [ ] stručný popis` (u Done `- [x]`). Popis česky, jednou větou.
-- **Nový požadavek**: na začátku práce ho přidej do `In progress`. Pokud se na něm hned nepracuje (uživatel ho zmíní na později), dej ho do `Backlog`.
-- **Dokončení**: po dokončení a ověření přesuň položku z `In progress` do `Done` a změň `[ ]` na `[x]`.
-- Rozpracované / nedokončené věci nech v `In progress`, nepřesouvej je do `Done`.
-- Při začátku práce na položce z `Backlog` ji přesuň do `In progress`.
-- Nové položky přidávej na konec příslušné sekce.
-- `TODO.md` aktualizuj průběžně ve stejném kroku jako změnu kódu, ne až na konci.
+| Adresář | Stav |
+|---|---|
+| `todos/backlog/` | zadáno, zatím se na tom nepracuje |
+| `todos/in-progress/` | rozpracováno |
+| `todos/done/` | dokončeno a ověřeno |
+
+- **ID** je třímístné pořadové číslo (`023`), vždy o jedna vyšší než nejvyšší ID ve všech třech adresářích. Při přesunu se nemění. `slug` je krátký anglický kebab-case.
+- **Obsah souboru** (česky):
+  ```markdown
+  # <název úkolu>
+
+  - **ID:** 023
+  - **Vytvořeno:** RRRR-MM-DD
+  - **Dokončeno:** RRRR-MM-DD        (jen v done/)
+
+  ## Popis
+  ## Akceptační kritéria             (ověřitelné body - [ ] / - [x])
+  ## Poznámky                        (volitelně: závislosti, rozhodnutí, commity)
+  ```
+- **Nový požadavek**: založ soubor v `in-progress/`, když se na něm hned pracuje, jinak v `backlog/`.
+- **Začátek práce**: `git mv` z `backlog/` do `in-progress/`.
+- **Dokončení**: po ověření zaškrtni splněná kritéria, doplň `Dokončeno` (a případně commit do Poznámek) a `git mv` do `done/`. Nedokončené zůstává v `in-progress/`.
+- Stav aktualizuj průběžně ve stejném kroku jako změnu kódu, ne až na konci.
+- Pro práci s úkoly je skill `/todo`.
 
 ## Subagenti (`.claude/agents/`)
 
@@ -49,7 +65,7 @@ Pravidla pro šetření tokenů:
 - `/implementation <úkol>`: test-first postup (testy → implementace → review, dokud jsou nálezy, max 4 kola), každá fáze ve vlastním subagentovi. Používej pro netriviální změny kódu.
 - `/dev-run [diag|connect|disconnect|restore]`: sestaví a spustí Debug verzi (ukončí běžící instanci), ukáže nové řádky logu.
 - `win-audio-interop`: referenční hodnoty a pasti nativních API. Načti před úpravou interop kódu místo hledání dokumentace. Po změně GUID nebo konstant ho aktualizuj.
-- `/todo add|backlog|start|done|list …`: úpravy `TODO.md`.
+- `/todo add|backlog|start|done|list …`: založení a přesuny úkolů v `todos/`.
 - `/release [major|minor|patch]`: vydání verze. Commit jen po potvrzení, push nikdy bez pokynu.
 - `add-headset-support`: postup při nerozpoznaných sluchátkách nebo přidání nové značky či zdroje baterie.
 

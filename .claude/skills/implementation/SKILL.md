@@ -1,7 +1,7 @@
 ---
 name: implementation
 description: Test-first implementation of a task. Tests (red) → implementation (green) → repeated code review and fixes until the review has no findings. Each phase runs in its own subagent context.
-argument-hint: "<task description>"
+argument-hint: "<task description | task ID from todos/>"
 disable-model-invocation: true
 allowed-tools: Agent, SendMessage, Bash, Read, Edit
 ---
@@ -10,13 +10,27 @@ Task: `$ARGUMENTS`
 
 You are the orchestrator. You do not write code or tests yourself and you do not read project files. Subagents do the work, each in its own context, and you keep only their short outputs. That keeps the main conversation small and cheap.
 
+## Several tasks at once
+
+When the task lists several IDs (e.g. `013,014,016`), run each in its own git worktree, up to **3 tasks in parallel**:
+
+1. Read the task files and order them into waves by dependencies (`Poznámky: Závisí na …`, or an obvious need such as strings before a settings window). A task starts only when all its dependencies are merged. Tasks in one wave should not edit the same lines heavily; if two would, put them in separate waves.
+2. The main working copy must be clean before the first wave (ask the user to commit or let you commit pending work).
+3. Per task: `git worktree add ../<repo>-wt/<ID> -b impl/<ID>-<slug> <current branch>`. Run phases 0–4 inside it: every agent prompt starts with "Work only in `<worktree path>`; run all commands from there." `SNAP`, tests and builds run in the worktree. Task files in `todos/` are moved in the main working copy only.
+4. Finished task: commit in its worktree on `impl/<ID>-…`, merge it into the current branch in the main working copy (`git merge --no-ff`), resolve trivial conflicts or hand non-trivial ones to the `implementer`, run the tests on the merged result, then `git worktree remove`. Never push. Start the next wave from the merged branch.
+5. Tasks that cannot be finished locally (need an account, a decision, hardware) are done as far as possible and stay in `todos/in-progress/` with a note on what is missing.
+6. Docs-only or config-only tasks (no testable logic) skip phase 1.
+7. Final reply: one line per task, then the shared points needing a decision.
+
+## Single task
+
 `SNAP` = `bash .claude/skills/implementation/snapshot.sh`. It prints the tree hash of the whole working copy without touching the index or any files, so it works with uncommitted work. Diff: `$SNAP diff <base> [--stat] [-- paths]`.
 
 ## 0. Preparation
 
 1. If the task is empty or unclear (no verifiable behavior can be derived from it), ask one clarifying question and stop.
 2. Write a **spec** (max 10 lines): goal, acceptance criteria as verifiable points, affected files (guess from names; Grep only if it takes 1–2 calls), out of scope. User-visible text must be localized in English and Czech. Pass this spec to every agent instead of the whole task.
-3. Add the task to `In progress` in `TODO.md` (per `CLAUDE.md`).
+3. Create the task file in `todos/in-progress/` with the spec's acceptance criteria, or `git mv` an existing one there from `todos/backlog/` (per `CLAUDE.md`). If the task names an existing ID (e.g. `014`), read that file and build the spec from it.
 4. `BASE=$($SNAP)`. Remember the hash.
 
 ## 1. Tests (red): `test-writer` agent
@@ -56,8 +70,8 @@ If SendMessage is not available, start a new agent of the same type and pass it 
 
 1. Run `dotnet test tests/HeadsetSwitch.Tests -nologo -v q 2>&1 | grep -E "error|Passed!|Failed!"` yourself as the final check.
 2. User-visible change (CLI, menu, icons, installation, settings) → `docs-sync` agent.
-3. Move the finished task to `Done` in `TODO.md`. Leave an unfinished one in `In progress`.
-4. Do not commit.
+3. Finished task: tick the met criteria, add `Dokončeno`, `git mv` it to `todos/done/`. An unfinished one stays in `todos/in-progress/`.
+4. Do not commit (except the per-task worktree commits in "Several tasks at once").
 
 Reply to the user (max 15 lines, in the user's language):
 - what changed (files, 1 line per area)
