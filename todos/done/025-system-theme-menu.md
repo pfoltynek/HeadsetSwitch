@@ -2,6 +2,7 @@
 
 - **ID:** 025
 - **Vytvořeno:** 2026-12-01
+- **Dokončeno:** 2026-12-01
 
 ## Popis
 
@@ -10,7 +11,7 @@ Aplikace se automaticky přizpůsobí motivu Windows (světlý / tmavý) a přep
 ## Akceptační kritéria
 
 - [x] Motiv se řídí nastavením Windows (`HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize`, `AppsUseLightTheme` / `SystemUsesLightTheme`), výchozí bez ruční volby.
-- [ ] Změna motivu ve Windows se projeví bez restartu aplikace (např. `WM_SETTINGCHANGE` / `SystemEvents.UserPreferenceChanged`).
+- [x] Změna motivu ve Windows se projeví bez restartu aplikace (např. `WM_SETTINGCHANGE` / `SystemEvents.UserPreferenceChanged`).
 - [x] Ikona v oznamovací oblasti odpovídá motivu hlavního panelu (`SystemUsesLightTheme`).
 - [x] Kontextové menu v tmavém i světlém motivu odpovídá vzhledu Windows 11: barvy pozadí, textu, zvýraznění a oddělovačů, zaoblené rohy a stín, odsazení a výška položek, Segoe UI, správné škálování při vysokém DPI. Zaškrtnuté položky (jazyk, autostart) a zakázané položky jsou čitelné.
 - [x] Notifikace a případná další okna (chybové hlášky) respektují motiv, pokud to Windows umožňuje.
@@ -27,5 +28,5 @@ Aplikace se automaticky přizpůsobí motivu Windows (světlý / tmavý) a přep
 - Chybová okna (MessageBox) se motivu nepřizpůsobí, Windows to nepodporuje. Balóny notifikací kreslí systém.
 
 Zbývá ověřit:
-- Přepnutí motivu Windows za běhu (`UserPreferenceChanged`) — v testech jen přes přepínač testovacího režimu, skutečný motiv Windows se v testech nemění.
+- ~~Přepnutí motivu Windows za běhu~~ — ručně ověřeno uživatelem 2026-12-01, funguje.
 - Vzhled na vysokém DPI a ve Windows 10; CI joby `build` a `e2e` zatím na GitHubu neběžely.
