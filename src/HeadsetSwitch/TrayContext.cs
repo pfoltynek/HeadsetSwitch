@@ -68,6 +68,21 @@ internal sealed class TrayContext : ApplicationContext
         PinTrayIcon();
 
         _ = RefreshAsync();
+        ShowFirstRunWizard();
+    }
+
+    private void ShowFirstRunWizard()
+    {
+        try
+        {
+            if (!FirstRun.ShouldShow(AppSettings.SelectedDevice, AppSettings.FirstRunDone, isCliInvocation: false)) return;
+            SettingsForm.ShowSingle(() => _ = RefreshAsync(), forceFront: true, onClosed: () =>
+            {
+                try { AppSettings.FirstRunDone = true; }
+                catch (Exception ex) { Log.Write($"FirstRunDone: {ex.Message}"); }
+            });
+        }
+        catch (Exception ex) { Log.Write($"First run wizard: {ex.Message}"); }
     }
 
     private void OnLanguageChanged() => _ui.Post(_ => UpdateTray(), null); // the menu is rebuilt on every Opening

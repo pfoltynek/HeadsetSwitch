@@ -26,6 +26,8 @@ internal static class SettingsViewModel
     public static string? DeviceKeyAt(IReadOnlyList<BtAudioDevice> devices, int index) =>
         index >= 0 && index < devices.Count ? devices[index].Key : null;
 
+    public static bool ShowNoHeadphonesHint(IReadOnlyList<BtAudioDevice>? devices) => devices is null || devices.Count == 0;
+
     /// <summary>Run-key value; quoted like scripts/install.ps1 does.</summary>
     public static string BuildRunCommand(string exePath)
     {

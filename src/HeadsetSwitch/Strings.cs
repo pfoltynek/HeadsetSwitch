@@ -52,6 +52,8 @@ internal static class Strings
     public static string SettingsNoDevices => Get("SettingsNoDevices");
     public static string SettingsAutoStart => Get("SettingsAutoStart");
     public static string SettingsLanguage => Get("SettingsLanguage");
+    public static string FirstRunNoHeadphones => Get("FirstRunNoHeadphones");
+    public static string FirstRunOpenBluetooth => Get("FirstRunOpenBluetooth");
     public static string LanguageAuto => Get("LanguageAuto");
     public static string SettingsOk => Get("SettingsOk");
     public static string SettingsCancel => Get("SettingsCancel");

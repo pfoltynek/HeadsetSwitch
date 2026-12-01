@@ -24,6 +24,20 @@ internal static class AppSettings
         }
     }
 
+    public static bool FirstRunDone
+    {
+        get
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(SettingsKey);
+            return key?.GetValue("FirstRunDone") is int done && done != 0;
+        }
+        set
+        {
+            using var key = Registry.CurrentUser.CreateSubKey(SettingsKey);
+            key.SetValue("FirstRunDone", value ? 1 : 0, RegistryValueKind.DWord);
+        }
+    }
+
     /// <summary>"auto" (default), "en" or "cs".</summary>
     public static string Language
     {
